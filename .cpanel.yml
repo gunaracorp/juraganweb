@@ -1,0 +1,10 @@
+---
+# ============================================================
+# cPanel Git Version Control — Deployment Configuration
+# Dipanggil otomatis oleh cPanel setiap kali repositori
+# ter-update (pull manual maupun webhook GitHub).
+# ============================================================
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/juraganw/repositories/juraganweb
+    - /bin/bash $DEPLOYPATH/deploy.sh
