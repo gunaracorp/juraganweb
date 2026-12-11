@@ -1,0 +1,71 @@
+# ============================================================
+# JuraganWebsite — root .htaccess untuk static export di cPanel
+# Apache melayani semua: HTML statis (output: "export") + PHP API.
+# File ini ikut ke out/ saat build → otomatis di public_html.
+# ============================================================
+
+DirectoryIndex index.html index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- 1) Kontrak URL frontend tetap sama: /api/X → router PHP ---
+  RewriteRule ^api/([a-z0-9\-]+)/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1-$2 [QSA,L]
+  RewriteRule ^api/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1 [QSA,L]
+
+  # --- 2) Akses langsung /hosting-api/X juga didukung ---
+  RewriteRule ^hosting-api/([a-z0-9\-]+)/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1-$2 [QSA,L]
+  RewriteRule ^hosting-api/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1 [QSA,L]
+
+  # --- 3) Static export: /blog/slug → blog/slug.html ---
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# OG image di-export tanpa ekstensi → paksa MIME type yang benar untuk crawler
+<Files "opengraph-image">
+  <IfModule mod_mime.c>
+    ForceType image/png
+  </IfModule>
+</Files>
+
+# Halaman 404 Next.js
+ErrorDocument 404 /404.html
+
+# Blokir dotfiles (.env, .git, dll)
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Deny,Allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Cache asset Next.js (immutable)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# Kompresi
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

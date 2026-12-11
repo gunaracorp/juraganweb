@@ -7,7 +7,7 @@
  * You can also set values via environment variables (.env file) in cPanel.
  */
 
-return [
+$config = [
     // === Database (MySQL - dari cPanel > MySQL Databases) ===
     'db' => [
         'host'     => getenv('DB_HOST') ?: 'localhost',
@@ -68,3 +68,14 @@ return [
         'prefix' => '/hosting-api/',
     ],
 ];
+
+// === Override opsional per-server ===
+// File ini TIDAK ada di repo sehingga kredensial Anda aman dari overwrite
+// saat autodeploy. Buat config.local.php dengan bentuk yang sama:
+//   <?php
+//   return ['db' => ['host'=>'localhost','name'=>'...','user'=>'...','pass'=>'...']];
+if (is_file(__DIR__ . '/config.local.php')) {
+    $config = array_replace_recursive($config, require __DIR__ . '/config.local.php');
+}
+
+return $config;

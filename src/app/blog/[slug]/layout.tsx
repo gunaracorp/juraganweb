@@ -3,12 +3,19 @@ import type { Metadata } from "next";
 import {
   buildMetadata,
   getPostBySlug,
+  getAllPosts,
   articleJsonLd,
   breadcrumbJsonLd,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Static export: pra-render semua slug artikel (DB jika ada, fallback seed).
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

@@ -9,7 +9,7 @@ import { ArrowRight, Globe, MapPin } from "lucide-react";
 import { db } from "@/lib/db";
 import { PROVIDERS_FALLBACK } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 type Provider = { slug: string; name: string; region: string; type: string };
 

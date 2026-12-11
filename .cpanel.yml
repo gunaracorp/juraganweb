@@ -1,9 +1,7 @@
 ---
-# ============================================================
-# cPanel Git Version Control — Deployment Configuration
-# Dipanggil otomatis oleh cPanel setiap kali repositori
-# ter-update (pull manual maupun webhook GitHub).
-# ============================================================
+# cPanel Git Version Control — dieksekusi setiap repositori ter-update
+# (webhook GitHub maupun pull manual). Arsitektur: static export tanpa Node server.
+# Alur: npm ci → build (out/) → salin ke public_html. Detail: CPANEL-AUTODEPLOY.md
 deployment:
   tasks:
     - export DEPLOYPATH=/home/juraganw/repositories/juraganweb

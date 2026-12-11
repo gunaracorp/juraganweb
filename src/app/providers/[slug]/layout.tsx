@@ -12,6 +12,11 @@ import { db } from "@/lib/db";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Static export: 16 halaman perbandingan provider dari seed (stabil, tanpa DB).
+export async function generateStaticParams() {
+  return PROVIDERS_FALLBACK.map((p) => ({ slug: p.slug }));
+}
+
 // Ambil data provider dari DB (fallback ke seed) — di-cache per request
 const getProvider = cache(async (slug: string) => {
   try {

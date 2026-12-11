@@ -16,7 +16,7 @@
 <br>
 
 <p align="center">
-  <strong>31 Halaman Multi-Route</strong> · <strong>56 API Endpoints</strong> · <strong>40+ Database Models</strong> · <strong>16 Kompetitor Terverifikasi</strong>
+  <strong>31 Halaman Multi-Route</strong> · <strong>47+ PHP API Endpoints</strong> · <strong>40+ Database Models</strong> · <strong>16 Kompetitor Terverifikasi</strong>
 </p>
 
 <p align="center">
@@ -59,7 +59,7 @@ Dikelola oleh **PT Digital Bisnis Manajemen (Digiman)** — melayani bisnis Indo
 |:---:|:---:|:---:|
 | 31 halaman App Router terpisah | Frontend + Backend + Database | Server Indonesia + internasional |
 | Bukan single page application | API + Prisma ORM + SQLite | Bahasa Indonesia & English |
-| SEO-friendly per route | 56 API endpoints RESTful | Pembayaran QRIS, bank, e-wallet |
+| SEO-friendly per route | 47+ PHP API endpoints RESTful | Pembayaran QRIS, bank, e-wallet |
 
 <br>
 
@@ -81,12 +81,12 @@ git clone https://github.com/prabudanling/juraganweb.git
 cd juraganweb
 
 # 2. Install dependencies
-bun install
+npm install
 
 # 3. Setup database & jalankan
-bun run db:push
-bunx tsx prisma/seed.ts
-bun run dev
+npm run db:push
+npx tsx prisma/seed.ts
+npm run dev
 ```
 
 🎉 Buka **`http://localhost:3000`** — super web app sudah siap!
@@ -195,17 +195,17 @@ bun run dev
 ### Backend
 | Teknologi | Kegunaan |
 |---|---|
-| **Next.js API Routes** | 56 RESTful endpoints |
-| **Prisma ORM** | Database ORM dengan type safety |
-| **SQLite** | Database embedded (production-ready untuk scale menengah) |
-| **Node.js crypto** | HMAC token auth (stateless) |
-| **z-ai-web-dev-sdk** | AI integration (TTS, VLM, LLM, image generation) |
+| **PHP Hosting API** | 47+ RESTful endpoints (`public/hosting-api`) — kontrak URL identik `/api/*` |
+| **MySQL (PDO)** | Database produksi di cPanel (`install.php` + `schema.sql`) |
+| **Prisma ORM** | Build-time data & seed fallback (tidak dipakai saat runtime) |
+| **PHP HMAC auth** | Token stateless untuk endpoint admin (`auth.php`) |
 
 ### Infrastructure
 | Komponen | Kegunaan |
 |---|---|
-| **Bun** | Runtime & package manager (cepat) |
-| **Caddy** | Reverse proxy gateway |
+| **Apache + PHP 8.1+** | Web server produksi di cPanel (static HTML + PHP API) |
+| **Node.js ≥ 20.9** | Hanya untuk build (`npm run build` → `out/`) |
+| **npm** | Package manager + lockfile (`package-lock.json`) |
 | **Turbopack** | Bundler Next.js 16 |
 
 <br>
@@ -220,14 +220,9 @@ juraganweb/
 │   ├── schema.prisma          # 40+ model database
 │   └── seed.ts                # Seed data lengkap
 ├── 📂 src/
-│   ├── 📂 app/                # Next.js App Router
-│   │   ├── 📂 api/            # 56 API routes
-│   │   │   ├── 📂 competitors/
-│   │   │   ├── 📂 customer/   # auth, services, orders, profile
-│   │   │   ├── 📂 domains/    # check, tlds
-│   │   │   ├── 📂 posts/      # blog CRUD
-│   │   │   ├── 📂 packages/   # hosting plans
-│   │   │   └── ...            # 40+ endpoints lainnya
+│   ├── 📂 app/                # Next.js App Router — 31 halaman, static export
+│   │   └── 📂 (routes)        # layout SEO per route + sitemap/robots/manifest/rss
+│   │       (backend API pindah ke public/hosting-api — PHP)
 │   │   ├── page.tsx           # Homepage super app
 │   │   ├── layout.tsx         # Root layout (ThemeProvider + QueryProvider)
 │   │   ├── globals.css        # Tailwind + design system
@@ -354,7 +349,7 @@ juraganweb/
 
 ---
 
-## 🔌 API Reference (56 Endpoints)
+## 🔌 API Reference (PHP — 47+ Endpoints)
 
 ### 🌐 Domain & Hosting Products
 ```
@@ -457,7 +452,7 @@ GET  /api/auth/session                  # Validate admin token
 /api/testimonials     /api/categories     /api/tags            ... dan lainnya
 ```
 
-> **Total: 56 API endpoints** dengan pola konsisten: `GET` (list/single), `POST` (create), `PUT` (update), `DELETE` (soft/hard delete). Semua admin endpoint diproteksi `requireAuth()`.
+> **Total: 47+ API endpoints (PHP — `public/hosting-api`)** dengan pola konsisten: `GET` (list/single), `POST` (create), `PUT` (update), `DELETE` (soft/hard delete). Semua admin endpoint diproteksi `requireAuth()`.
 
 <br>
 
@@ -552,25 +547,24 @@ Akun demo sudah memiliki:
 
 ```bash
 # Development
-bun run dev                # Start dev server (port 3000, Turbopack)
-bun run lint               # ESLint check
+npm run dev                # Dev server (port 3000 — data API butuh PHP/seed, produksi pakai export)
+npm run lint               # ESLint check
 
 # Database
-bun run db:push            # Push schema ke database (accept data loss)
-bun run db:generate        # Generate Prisma Client
-bun run db:migrate         # Run migrations
-bun run db:reset           # Reset database (destructive)
+npm run db:push            # Push schema ke SQLite lokal (opsional, untuk build)
+npm run db:generate        # Generate Prisma Client (build-time)
+npm run db:migrate         # Run migrations (lokal)
+npm run db:reset           # Reset database (destructive, lokal)
 
 # Build & Production
-bun run build              # Build standalone production
-bun run build:export       # Build untuk shared hosting (static export)
-bun run build:hosting      # Alias build:export
-bun run start              # Start production server (standalone)
+npm run build              # Build produksi — static export ke out/ (shared hosting)
+npm run build:export       # Alias dari build (static export)
+npm run preview            # Pratinjau hasil export secara lokal (npx serve out)
 ```
 
 ### Database Seed
 ```bash
-bunx tsx prisma/seed.ts    # Seed semua data demo
+npm run db:seed            # Seed data demo ke SQLite lokal (opsional)
 ```
 
 Seed mencakup:
@@ -598,7 +592,7 @@ Buat file `.env` di root project:
 
 ```env
 # Database (SQLite)
-DATABASE_URL="file:/home/z/my-project/db/custom.db"
+DATABASE_URL="file:./db/custom.db"
 
 # Auth secret (ganti dengan string random panjang untuk production)
 AUTH_SECRET="juraganwebsite-secret-2007-digiman"
@@ -611,90 +605,52 @@ ZAI_API_KEY="your-z-ai-api-key"
 # NODE_OPTIONS="--max-old-space-size=4096"  # Untuk container RAM terbatas
 ```
 
-### Caddyfile (Gateway)
+## 📦 Deploy — Shared Hosting cPanel (Satu-satunya Target Produksi)
 
-Project menggunakan Caddy sebagai reverse proxy di port 81:
+Aplikasi ini **100% static export**. `npm run build` menghasilkan folder `out/` berisi HTML, asset `_next/`, dan PHP API (`hosting-api/`) — **tanpa Node server di produksi**; Apache melayani semuanya.
 
-```caddy
-:81 {
-    @transform_port_query {
-        query XTransformPort=*
-    }
-    handle @transform_port_query {
-        reverse_proxy localhost:{query.XTransformPort}
-    }
-    handle {
-        reverse_proxy localhost:3000
-    }
-}
-```
-
-Untuk request ke mini-service lain (misal WebSocket di port 3003), gunakan:
-```
-fetch('/api/endpoint?XTransformPort=3003')
-```
-
-<br>
-
----
-
-## 📦 Deploy
-
-### 🚀 Opsi 1: VPS / Server Node.js (Recommended)
+### Build & verifikasi lokal
 
 ```bash
-# Build standalone
-bun run build
-
-# Output ke .next/standalone/ + .next/static/ + public/
-# Jalankan production server
-NODE_ENV=production bun .next/standalone/server.js
+npm run build          # → out/ (index.html, 404.html, hosting-api/, sitemap.xml, robots.txt, rss.xml, llms.txt)
+npm run preview        # pratinjau hasil export: npx serve out
 ```
 
-Setup dengan PM2 untuk production:
-```bash
-npm install -g pm2
-pm2 start "bun .next/standalone/server.js" --name juraganwebsite
-pm2 save
-pm2 startup
+### Deploy manual
+
+Upload **isi** `out/` ke `public_html/` (File Manager / FTP). `.htaccess` di root `out/` menangani rewrite `/path → path.html`, `/api/* → hosting-api (PHP)`, cache `_next/` 1 tahun, security header, dan halaman 404.
+
+### Autodeploy seperti Vercel (Git + Webhook)
+
+```
+git push → GitHub → Webhook cPanel → .cpanel.yml → deploy.sh
+                                                    ├─ npm ci
+                                                    ├─ npm run build  (→ out/)
+                                                    └─ cp out/. → public_html/
 ```
 
-### 🌐 Opsi 2: Shared Hosting (cPanel)
+Setup sekali jalan ±5 menit (webhook + kredensial): **[CPANEL-AUTODEPLOY.md](./CPANEL-AUTODEPLOY.md)**. Log tiap deploy: `deploy.log` di root repo cPanel.
 
-```bash
-# Build static export
-SHARED_HOSTING=1 bun run build:export
+### Kredensial PHP API
+
+`config.php` membaca override dari `public/hosting-api/config.local.php` — file itu **tidak ikut repo**, jadi kredensial Anda aman dari overwrite saat autodeploy:
+
+```php
+<?php
+return ['db' => ['host' => 'localhost', 'name' => 'cpaneluser_juragan', 'user' => 'cpaneluser_juragan', 'pass' => '***']];
 ```
 
-Output di folder `.next/` siap upload ke `public_html/`. Termasuk:
-- Static HTML + CSS + JS
-- `hosting-api/` (PHP API fallback untuk shared hosting tanpa Node.js)
-- `.htaccess` rewrite rules
+Setelah database siap, buka **sekali** `https://domain/hosting-api/install.php` untuk membuat tabel, lalu hapus file tersebut.
 
-### 🐳 Opsi 3: Docker
+### Prasyarat server
 
-```dockerfile
-FROM oven/bun:1 as base
-WORKDIR /app
-COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
-COPY . .
-RUN bun run db:push && bun run build
-EXPOSE 3000
-CMD ["bun", ".next/standalone/server.js"]
-```
+| Komponen | Kebutuhan |
+|---|---|
+| PHP | ≥ 8.1 + ekstensi PDO MySQL (menjalankan `hosting-api`) |
+| Node.js | ≥ 20.9 — **hanya saat build** (CloudLinux alt-nodejs / Setup Node.js App) |
+| MySQL | 1 database (cPanel → MySQL Databases) |
+| Memori build | ± 1,5 GB (`deploy.sh` sudah set `NODE_OPTIONS=--max-old-space-size=1536`) |
 
-### 🔧 Opsi 4: Vercel / Netlify
-
-```bash
-# Vercel
-vercel --prod
-
-# Atau connect GitHub repo ke Vercel dashboard
-# Set env vars: DATABASE_URL, AUTH_SECRET
-```
-
-> **Catatan:** Untuk Vercel/Netlify, ganti SQLite dengan PostgreSQL/MySQL (Neon, PlanetScale, dll) dengan mengubah `datasource` di `schema.prisma`.
 
 <br>
 
@@ -745,38 +701,10 @@ Button, Card, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, Tab
 
 ---
 
-## 🤖 Integrasi AI Skills
+## 🤖 Fitur AI (Roadmap)
 
-Project ini siap integrasi dengan **z-ai-web-dev-sdk** untuk fitur AI:
+Fitur AI — chatbot support, generator konten, analisis gambar — direncanakan untuk tahap berikutnya dan akan diimplementasikan **di sisi PHP** (endpoint baru di `public/hosting-api/`) supaya aplikasi tetap berjalan penuh di shared hosting tanpa Node server. Data 16 kompetitor saat ini di-seed statis dari riset web search 2025-2026.
 
-| Skill | Use Case | Status |
-|---|---|---|
-| **LLM** | Chatbot support, AI content generator | 🟡 Siap integrate |
-| **VLM** | Image analysis untuk AI builder | 🟡 Siap integrate |
-| **Image Generation** | Generate gambar blog/portfolio | 🟡 Siap integrate |
-| **TTS** | Voice untuk video tutorial | 🟡 Siap integrate |
-| **ASR** | Voice search | 🟡 Siap integrate |
-| **Web Search** | Real-time info untuk blog | 🟡 Siap integrate |
-| **Web Reader** | Scraping untuk riset kompetitor | 🟢 Sudah dipakai untuk seed kompetitor |
-
-### Contoh Integrasi LLM Chatbot
-
-```typescript
-// src/app/api/ai-chat/route.ts
-import ZAI from 'z-ai-web-dev-sdk';
-
-export async function POST(req: Request) {
-  const { message } = await req.json();
-  const zai = await ZAI.create();
-  const completion = await zai.chat.completions.create({
-    messages: [
-      { role: 'system', content: 'Anda adalah customer support JuraganWebsite...' },
-      { role: 'user', content: message }
-    ],
-  });
-  return Response.json({ reply: completion.choices[0].message.content });
-}
-```
 
 <br>
 
@@ -825,7 +753,7 @@ Akses di: **`/compare`** (tabel) atau **`/providers/[slug]`** (detail per provid
 
 ### ✅ Sudah Selesai (v1.0)
 - [x] Multi-page super web app (31 routes)
-- [x] 56 API endpoints
+- [x] 47+ PHP API endpoints
 - [x] Customer auth + portal (dashboard, services, invoices, tickets, profile)
 - [x] Admin CMS (37+ sections)
 - [x] Shopping cart + checkout
@@ -870,7 +798,7 @@ Kontribusi sangat diterima! Ikuti langkah berikut:
 
 ### Guidelines
 - Gunakan **Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`)
-- Pastikan `bun run lint` bersih sebelum commit
+- Pastikan `npm run lint` bersih sebelum commit
 - Test perubahan via Agent Browser untuk golden path
 - Update `worklog.md` dengan Task ID yang jelas
 - Hormati design system (no indigo/blue, gunakan brand purple + gold)

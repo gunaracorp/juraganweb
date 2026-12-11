@@ -1,36 +1,22 @@
 import type { NextConfig } from "next";
 
-// === Konfigurasi build untuk dua mode ===
-// - Dev/standalone: `output: "standalone"` (default, untuk VPS/server Node)
-// - Shared hosting: `output: "export"` (untuk cPanel — static HTML + PHP API)
+// === Static export — satu-satunya mode produksi ===
+// Aplikasi berjalan penuh di shared hosting cPanel: Apache melayani HTML statis
+// dari out/ + PHP API (public/hosting-api). Tidak ada Node server di produksi.
 //
-// Cara build untuk shared hosting:
-//   SHARED_HOSTING=1 bun run build:export
-//
-// Atau tinggal jalankan `bun run build:export` (sudah set otomatis).
-const isSharedHosting =
-  process.env.SHARED_HOSTING === "1" ||
-  process.env.BUILD_TARGET === "export";
-
+//   npm run build   → hasil di ./out (index.html, _next/, hosting-api/, .htaccess)
+//   npm run preview → pratinjau hasil export secara lokal
 const nextConfig: NextConfig = {
-  // Untuk shared hosting cPanel → static export
-  // Untuk dev / VPS → standalone
-  output: isSharedHosting ? "export" : "standalone",
+  output: "export",
 
-  // Saat static export, gambar dari domain eksternal perlu di-allow
+  // Static export: gambar dilayani langsung (tanpa optimizer Node)
   images: {
     unoptimized: true,
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "**.unsplash.com" },
-      { protocol: "https", hostname: "**" },
-    ],
   },
 
-  // Trailing slash supaya /admin bisa diakses tanpa index.html
+  // trailingSlash false → /blog/slug direwrite ke blog/slug.html via .htaccess
   trailingSlash: false,
 
-  // Ignor build errors (komponen sudah tested)
   typescript: {
     ignoreBuildErrors: true,
   },

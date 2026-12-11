@@ -56,3 +56,5 @@ server.log
 deploy.log
 tmp/
 .deploy.env
+# kredensial PHP per-server (tidak ikut repo)
+public/hosting-api/config.local.php
