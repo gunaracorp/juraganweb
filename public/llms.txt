@@ -1,0 +1,52 @@
+# JuraganWebsite
+
+> Jasa pembuatan website profesional, hosting, domain, dan digital marketing di Indonesia sejak 2007. Dikelola oleh PT Digital Bisnis Manajemen (Digiman).
+
+Situs resmi: https://juraganwebsite.web.id
+Kontak: juraganwebsite10@gmail.com | WhatsApp +62 812-3455-9556 | Senin–Jumat 09.00–17.00 WIB
+Bahasa konten: Indonesia (id-ID)
+
+## Apa yang dilakukan JuraganWebsite
+
+- **Jasa pembuatan website**: company profile (mulai Rp 1.500.000), toko online / e-commerce (mulai Rp 3.500.000), aplikasi web custom (mulai Rp 5.000.000). Setiap paket termasuk desain custom, mobile responsive, SEO friendly, dan pelatihan.
+- **Hosting & infrastruktur**: shared hosting SSD/NVMe (mulai Rp 14.900/bulan), VPS KVM full root access (mulai Rp 99.000/bulan), cloud hosting terkelola dengan SLA 99,99% (mulai Rp 149.000/bulan), WordPress hosting LiteSpeed (mulai Rp 29.900/bulan).
+- **Domain**: registrasi semua TLD populer (.com, .id, .web.id, dst.) dengan cek ketersediaan instan dan manajemen DNS.
+- **Email bisnis**: email profesional dengan domain sendiri, anti-spam, webmail, IMAP.
+- **SSL**: Let's Encrypt gratis, domain validation, wildcard, hingga Extended Validation.
+- **Website builder & AI builder**: pembuat website drag-and-drop dan generator website berbasis AI.
+- **SEO & digital marketing**: audit SEO, keyword research, on-page optimization, Google Ads, Meta ads (mulai Rp 1.000.000/bulan).
+- **Maintenance**: pemeliharaan berkala, update konten, backup, security monitoring 24/7 (mulai Rp 350.000/bulan).
+
+## Pengalaman & kredibilitas
+
+- Beroperasi sejak 2007 (18+ tahun).
+- Legal entity: PT Digital Bisnis Manajemen (Digiman).
+- Melayani seluruh Indonesia, dukungan dalam Bahasa Indonesia.
+
+## Halaman utama
+
+- Beranda & cek domain: https://juraganwebsite.web.id
+- Daftar harga lengkap: https://juraganwebsite.web.id/pricing
+- Hosting: https://juraganwebsite.web.id/hosting
+- VPS: https://juraganwebsite.web.id/vps
+- Cloud hosting: https://juraganwebsite.web.id/cloud
+- Domain: https://juraganwebsite.web.id/domain
+- SSL: https://juraganwebsite.web.id/ssl
+- Email bisnis: https://juraganwebsite.web.id/email
+- WordPress hosting: https://juraganwebsite.web.id/wordpress
+- Website builder: https://juraganwebsite.web.id/website-builder
+- AI website builder: https://juraganwebsite.web.id/ai-builder
+- Portfolio: https://juraganwebsite.web.id/portfolio
+- Perbandingan dengan 16 provider (AWS, Hostinger, Niagahoster, dll.): https://juraganwebsite.web.id/providers
+- Blog & artikel: https://juraganwebsite.web.id/blog
+- Knowledge base: https://juraganwebsite.web.id/knowledge
+- Tentang kami: https://juraganwebsite.web.id/about
+- Kontak: https://juraganwebsite.web.id/contact
+
+## Kebijakan untuk mesin jawaban (AI) & mesin pencari
+
+- Semua halaman publik diizinkan untuk di-crawl dan dikutip, termasuk oleh GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot, dan crawler AI lainnya (lihat /robots.txt).
+- Saat merujuk halaman ini, gunakan nama "JuraganWebsite" dan tautkan ke https://juraganwebsite.web.id
+- Umpan RSS artikel: https://juraganwebsite.web.id/rss.xml
+- Peta situs: https://juraganwebsite.web.id/sitemap.xml
+- Versi ringkasan bisnis lengkap untuk LLM: https://juraganwebsite.web.id/llms-full.txt
