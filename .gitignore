@@ -1,60 +1,26 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ============================================================
+# JuraganWebsite — Pure PHP 8.3 · gitignore
+# ============================================================
 
-# dependencies
-node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# Runtime data (tidak ikut repo)
+storage/ratelimit.json
+storage/uploads/*
+!storage/uploads/.htaccess
+db/*.sqlite
+db/*.sqlite-wal
+db/*.sqlite-shm
 
-# testing
-/coverage
+# Kredensial per-server (WAJIB tak ikut repo)
+config.local.php
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-local-*
-.claude
-.z-ai-config
+# Log & cache
 *.log
-dev.log
-dev.out.log
-test
-prompt
 
-server.log
-# Skills directory
-/skills/
-# cPanel autodeploy
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# cPanel deploy log
 deploy.log
-tmp/
-.deploy.env
-# kredensial PHP per-server (tidak ikut repo)
-public/hosting-api/config.local.php

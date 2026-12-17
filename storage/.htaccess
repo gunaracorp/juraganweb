@@ -1,0 +1,4 @@
+# Data internal — hanya uploads yang boleh diakses publik
+<FilesMatch "\.(json|log|sqlite|db)$">
+  Require all denied
+</FilesMatch>

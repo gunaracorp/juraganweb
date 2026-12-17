@@ -1,0 +1,42 @@
+[
+ {
+  "id": "cmv0tnrtr002dmwhd6y4n2ap3",
+  "email": "demo@juraganwebsite.id",
+  "name": "Demo Pelanggan",
+  "phone": "081200000000",
+  "company": null,
+  "address": null,
+  "city": null,
+  "country": "Indonesia",
+  "password": "d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791",
+  "status": "active",
+  "avatar": null,
+  "verified": 1,
+  "totalSpent": 549000,
+  "totalOrders": 3,
+  "notes": "",
+  "lastLogin": "2026-10-09T11:06:08.069000",
+  "createdAt": "2026-10-09T10:28:00.543000",
+  "updatedAt": "2026-10-09T11:06:08.071000"
+ },
+ {
+  "id": "cmv0uq3080000mwisqmxv32gj",
+  "email": "test-task4-1791543467@juraganwebsite.id",
+  "name": "Test Task4 Updated",
+  "phone": "08123456789",
+  "company": "Test Co",
+  "address": "Jl Test",
+  "city": "Jakarta",
+  "country": "Indonesia",
+  "password": "6fec2a9601d5b3581c94f2150fc07fa3d6e45808079428354b868e412b76e6bb",
+  "status": "active",
+  "avatar": null,
+  "verified": 0,
+  "totalSpent": 175000,
+  "totalOrders": 1,
+  "notes": "",
+  "lastLogin": null,
+  "createdAt": "2026-10-09T10:57:47.961000",
+  "updatedAt": "2026-10-09T10:57:48.356000"
+ }
+]

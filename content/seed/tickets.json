@@ -1,0 +1,22 @@
+[
+ {
+  "id": "cmv0uqajr0005mwisoabf8cei",
+  "number": "TKT-2026-0001",
+  "customerId": null,
+  "customerName": "Test Task4",
+  "customerEmail": "test-task4-1791543467@juraganwebsite.id",
+  "subject": "Test ticket",
+  "category": "general",
+  "priority": "normal",
+  "status": "open",
+  "department": "support",
+  "assignedTo": null,
+  "message": "Test message",
+  "tags": "",
+  "rating": 0,
+  "firstResponseAt": null,
+  "resolvedAt": null,
+  "createdAt": "2026-10-09T10:57:57.735000",
+  "updatedAt": "2026-10-09T10:57:57.735000"
+ }
+]

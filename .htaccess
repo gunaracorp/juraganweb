@@ -1,0 +1,89 @@
+# ============================================================
+# JuraganWebsite — Pure PHP 8.3 (shared hosting / cPanel)
+# Apache melayani semuanya: site PHP, API PHP, aset statis.
+# ============================================================
+
+DirectoryIndex index.php index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- API: kontrak URL /api/* → router PHP hosting-api ---
+  RewriteRule ^api/([a-z0-9\-]+)/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1-$2 [QSA,L]
+  RewriteRule ^api/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1 [QSA,L]
+  # Akses langsung /hosting-api/<endpoint> juga didukung
+  RewriteRule ^hosting-api/([a-z0-9\-]+)/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1-$2 [QSA,L]
+  RewriteRule ^hosting-api/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1 [QSA,L]
+
+  # --- SEO feeds dinamis ---
+  RewriteRule ^sitemap\.xml$ sitemap.php [QSA,L]
+  RewriteRule ^rss\.xml$ rss.php [QSA,L]
+
+  # --- Semua path lain → front controller (file/dir nyata dilayani langsung) ---
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Halaman 404 custom
+ErrorDocument 404 /index.php
+
+# ---------- Keamanan ----------
+# Blokir akses langsung ke file sensitif
+<FilesMatch "^(config\.php|config\.local\.php|db\.php|auth\.php|bootstrap\.php|\.env.*)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Deny,Allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Blokir folder includes, content, storage, db
+<IfModule mod_rewrite.c>
+  RewriteRule ^(includes|content|storage|db)/ - [F,L]
+</IfModule>
+
+# Dotfiles
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# Jangan eksekusi PHP di folder upload
+<Directory "storage/uploads">
+  <FilesMatch "\.(php|phtml|php\d)$">
+    <IfModule mod_authz_core.c>
+      Require all denied
+    </IfModule>
+  </FilesMatch>
+</Directory>
+
+# ---------- Kecepatan ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-UA-Compatible "IE=edge"
+</IfModule>
+
+AddDefaultCharset utf-8

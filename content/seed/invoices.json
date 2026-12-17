@@ -1,0 +1,23 @@
+[
+ {
+  "id": "cmv0uq3640002mwiszw7dxuqe",
+  "number": "INV-2026-0001",
+  "orderId": "cmv0uq3620001mwisdz6msgje",
+  "customerId": "cmv0uq3080000mwisqmxv32gj",
+  "customerName": "Test Task4",
+  "customerEmail": "test-task4-1791543467@juraganwebsite.id",
+  "items": "[{\"name\":\"Hosting Personal\",\"category\":\"hosting\",\"billingCycle\":\"monthly\",\"price\":25000,\"period\":1},{\"name\":\"mydomain.id\",\"category\":\"domain\",\"billingCycle\":\"yearly\",\"price\":150000,\"period\":1,\"domain\":\"mydomain.id\"}]",
+  "subtotal": 175000,
+  "discount": 0,
+  "tax": 0,
+  "total": 175000,
+  "currency": "IDR",
+  "status": "unpaid",
+  "dueDate": "2026-10-12T10:57:48.171000",
+  "sentAt": null,
+  "paidAt": null,
+  "notes": "",
+  "createdAt": "2026-10-09T10:57:48.173000",
+  "updatedAt": "2026-10-09T10:57:48.173000"
+ }
+]

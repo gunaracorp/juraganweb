@@ -1,0 +1,76 @@
+# ============================================================
+# JuraganWebsite — robots.txt
+# Semua mesin pencari + AI answer engines diizinkan (kecuali area privat)
+# ============================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin$
+Disallow: /client/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /register
+Disallow: /logout
+Disallow: /hosting-api/
+Disallow: /storage/
+Disallow: /config*
+Disallow: /includes/
+Disallow: /content/
+Disallow: /*?*q=
+Disallow: /*?*page=
+
+# ---------- AI answer engines (izin eksplisit) ----------
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# ---------- Mesin pencari ----------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+Sitemap: https://juraganwebsite.web.id/sitemap.xml

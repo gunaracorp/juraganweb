@@ -1,0 +1,118 @@
+#!/bin/bash
+# Test suite end-to-end JuraganWebsite PHP (PHP 8.3 static binary + sqlite dev DB)
+set -u
+PHP=$(command -v php || echo /home/z/my-project/scripts/php-bin/php)
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PORT=8099
+BASE="http://127.0.0.1:$PORT"
+PASS=0; FAIL=0
+
+# --- DB test: copy custom.db → jw.sqlite via helper PHP (tanpa interpolasi shell) ---
+cd "$REPO"
+$PHP "$REPO/tests/mk_test_admin.php"
+
+# --- server ---
+if curl -s -o /dev/null "$BASE" 2>/dev/null; then :; else
+  $PHP -S 127.0.0.1:$PORT tests/router-local.php > /tmp/phpserver.log 2>&1 &
+  SERVER_PID=$!
+  sleep 1.2
+fi
+
+check() { checkjar "" "$@"; }
+
+checkjar() { # $1 jar(kosong=publik), $2 nama, $3 url, $4 grep-opsional, $5 http-code-opsional
+  local jar="${1:-}" name="$2" url="$3" grep_="${4:-}" expect="${5:-200}" code ok=1
+  local args=(-s -o /tmp/last.html -w "%{http_code}")
+  [ -n "$jar" ] && args+=(-b "$jar" -c "$jar")
+  code=$(curl "${args[@]}" "$BASE$url")
+  [ "$code" = "$expect" ] || ok=0
+  if [ $ok -eq 1 ] && [ -n "$grep_" ]; then grep -q "$grep_" /tmp/last.html || ok=0; fi
+  if [ $ok -eq 1 ]; then PASS=$((PASS+1)); echo "  ✓ $name ($code)";
+  else FAIL=$((FAIL+1)); echo "  ✗ $name ($code) ${grep_:-}"; head -c 200 /tmp/last.html; echo; fi
+}
+
+echo "=== HALAMAN PUBLIK ==="
+check "Beranda"                    "/" "JuraganWebsite"
+check "SEO meta og:title"          "/" "og:title"
+check "SEO canonical"              "/" "rel=\"canonical\""
+check "JSON-LD Organization"       "/" '"@type":"Organization"'
+check "Pricing"                    "/pricing" "Web Hosting"
+check "Hosting"                    "/hosting" "LiteSpeed"
+check "VPS"                        "/vps" "KVM"
+check "Cloud"                      "/cloud" "Autoscaling"
+check "SSL"                        "/ssl" "SSL"
+check "Domain"                     "/domain" ".com"
+check "Email"                      "/email" "Email Bisnis"
+check "WordPress"                  "/wordpress" "WordPress"
+check "Website Builder"            "/website-builder" "Drag"
+check "AI Builder"                 "/ai-builder" "AI"
+check "Blog"                       "/blog" "Blog"
+check "Blog detail"                "/blog/5-alasan-website-untuk-bisnis-2025" "2025"
+check "Blog JSON-LD Article"       "/blog/5-alasan-website-untuk-bisnis-2025" '"@type":"Article"'
+check "Knowledge"                  "/knowledge" "Knowledge"
+check "Providers"                  "/providers" "Amazon"
+check "Provider detail"            "/providers/amazon-aws" "JuraganWebsite vs"
+check "Portfolio"                  "/portfolio" "Karya"
+check "About"                      "/about" "2007"
+check "Contact"                    "/contact" "Konsultasi Gratis"
+check "Compare"                    "/compare" "Perbandingan"
+check "Login"                      "/login" "Client Area"
+check "Register"                   "/register" "Daftar"
+check "Cart kosong"                "/cart" "Keranjang"
+checkjar "" "404 page" "/halaman-tak-ada" "Halaman Ilang" "404"
+
+echo "=== SEO FILES ==="
+check "sitemap.xml"                "/sitemap.xml" "urlset"
+check "sitemap 45+ URL"            "/sitemap.xml" "providers/amazon-aws"
+check "rss.xml"                    "/rss.xml" "rss version"
+check "robots.txt"                 "/robots.txt" "GPTBot"
+
+echo "=== ASET ==="
+check "CSS app"                    "/assets/css/jw-app.css" ""
+check "CSS base (fonts)"           "/assets/css/jw-base.css" "@font-face"
+check "Logo SVG"                   "/assets/img/logo.svg" "svg"
+check "Gambar blog"                "/assets/img/blog/panduan-seo-untuk-pemula.jpg" ""
+
+echo "=== CMS ADMIN ==="
+TOKEN=$(curl -s -c /tmp/jar.txt "$BASE/admin/login" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+echo "  csrf token: ${TOKEN:0:8}…"
+CODE=$(curl -s -b /tmp/jar.txt -c /tmp/jar.txt -o /dev/null -w "%{http_code}" -X POST "$BASE/admin/login" \
+  --data-urlencode "username=admin" --data-urlencode "password=test1234" --data-urlencode "_csrf=$TOKEN")
+if [ "$CODE" = "302" ] || [ "$CODE" = "303" ]; then PASS=$((PASS+1)); echo "  ✓ Login admin (302)"; else FAIL=$((FAIL+1)); echo "  ✗ Login admin ($CODE)"; fi
+checkjar /tmp/jar.txt "Dashboard CMS" "/admin" "CMS JuraganWebsite"
+checkjar /tmp/jar.txt "CMS Posts" "/admin?page=posts" "Artikel Baru"
+checkjar /tmp/jar.txt "CMS Knowledge" "/admin?page=knowledge" "Panduan"
+checkjar /tmp/jar.txt "CMS Media" "/admin?page=media" "Upload"
+checkjar /tmp/jar.txt "CMS Settings" "/admin?page=settings" "Identitas"
+checkjar /tmp/jar.txt "CMS Messages" "/admin?page=messages" "Pesan"
+checkjar /tmp/jar.txt "CMS Customers" "/admin?page=customers" "Customer"
+checkjar /tmp/jar.txt "CMS Profile" "/admin?page=profile" "Ganti Password"
+
+EMAIL="budi$RANDOM@test.local"
+echo "=== PORTAL CLIENT === (email: $EMAIL)"
+TOKEN2=$(curl -s -c /tmp/jar2.txt "$BASE/register" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+LOC=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %{redirect_url}" -X POST "$BASE/register" --data-urlencode "name=Budi Testimoni" --data-urlencode "email=$EMAIL" --data-urlencode "phone=08123" --data-urlencode "password=rahasia123" --data-urlencode "_csrf=$TOKEN2")
+echo "$LOC" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Register client ($LOC)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Register ($LOC)"; curl -s -b /tmp/jar2.txt "$BASE/register" | grep -oE '(role="status"|border-red-300)[^<]{0,40}<[^>]*>[^<]{0,160}' | head -2; }
+checkjar /tmp/jar2.txt "Client dashboard" "/client" "Halo,"
+checkjar /tmp/jar2.txt "Client invoices" "/client/invoices" "Tagihan"
+CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code}" -X POST "$BASE/client/tickets" \
+  --data-urlencode "subject=Saya butuh bantuan" --data-urlencode "message=Test tiket otomatis" --data-urlencode "_csrf=$TOKEN2")
+[ "$CODE" = "302" ] && { PASS=$((PASS+1)); echo "  ✓ Buat tiket (302)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Tiket ($CODE)"; }
+checkjar /tmp/jar2.txt "Tiket tampil" "/client/tickets" "Saya butuh bantuan"
+
+echo "=== KERANJANG & CHECKOUT ===
+"
+TOKEN3=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt "$BASE/pricing" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -X POST "$BASE/cart" \
+  --data-urlencode "action=add" --data-urlencode "slug=hosting-single" --data-urlencode "_csrf=$TOKEN3"
+checkjar /tmp/jar2.txt "Cart berisi" "/cart" "Hosting Single"
+CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %{redirect_url}" -X POST "$BASE/checkout" --data-urlencode "paymentMethod=transfer" --data-urlencode "_csrf=$TOKEN3")
+echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Checkout → invoice ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Checkout ($CODE)"; }
+checkjar /tmp/jar2.txt "Invoice muncul" "/client/invoices" "INV-"
+
+echo "=== API PHP (hosting-api) ==="
+checkjar "" "API posts (JSON terkontrol)" "/api/posts" "\"ok\""
+
+echo
+echo "=== HASIL: $PASS PASS, $FAIL FAIL ==="
+exit $FAIL

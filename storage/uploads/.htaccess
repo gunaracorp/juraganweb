@@ -1,0 +1,5 @@
+# Matikan eksekusi PHP di folder upload
+<FilesMatch "\.(php|phtml|php\d|phar)$">
+  Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes
