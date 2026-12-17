@@ -3,3 +3,10 @@
   Require all denied
 </FilesMatch>
 Options -ExecCGI -Indexes
+
+# SVG dibuka langsung: sandbox (blokir script built-in SVG)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(svg)$">
+    Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+  </FilesMatch>
+</IfModule>

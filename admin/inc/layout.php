@@ -50,7 +50,7 @@ function admin_header(string $title, string $active = ''): void
       <h1 class="text-lg font-bold"><?= e($title) ?></h1>
       <div class="flex items-center gap-3">
         <span class="hidden text-sm text-muted-foreground sm:block"><?= e($a['name'] ?? '') ?></span>
-        <a href="<?= e(url('admin?logout=1')) ?>" class="rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:bg-muted">Keluar</a>
+        <a href="<?= e(url('admin?logout=1') . '&t=' . \JW\csrf_token()) ?>" class="rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:bg-muted">Keluar</a>
       </div>
     </header>
     <main class="flex-1 p-6">
@@ -60,7 +60,7 @@ function admin_header(string $title, string $active = ''): void
 function admin_footer(): void
 {
     ?></main>
-    <footer class="border-t border-border px-6 py-4 text-xs text-muted-foreground">CMS JuraganWebsite · PHP <?= e(PHP_VERSION) ?> · <?= e(Content::mode() === 'json' ? 'mode JSON' : 'mode ' . Content::mode()) ?></footer>
+    <footer class="border-t border-border px-6 py-4 text-xs text-muted-foreground">CMS JuraganWebsite v<?= e(\JW\JW_VERSION) ?> · PHP <?= e(PHP_VERSION) ?> · <?= e(Content::mode() === 'json' ? 'mode JSON' : 'mode ' . Content::mode()) ?></footer>
   </div>
 </div>
 </body>

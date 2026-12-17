@@ -1,0 +1,97 @@
+# 📜 WORKLOG — JuraganWebsite
+
+> **Kebijakan resmi proyek:** setiap perubahan — sekecil apa pun — WAJIB dicatat di file ini
+> pada hari yang sama, disertai kenaikan versi ([SemVer](https://semver.org/lang/id/)):
+>
+> | Tingkat | Kapan | Contoh |
+> |---|---|---|
+> | **MAJOR** | perubahan besar / breaking | migrasi Next.js → PHP murni |
+> | **MINOR** | fitur baru / hardening keamanan | guard versi, modul baru |
+> | **PATCH** | bugfix kecil / copy / dokumen | path gambar, typo |
+>
+> Sumber versi: konstanta `\JW\JW_VERSION` di `includes/bootstrap.php` — tampil di footer
+> publik dan header CMS. Badge versi README diupdate bersamaan.
+
+---
+
+## v1.2.0 — 2026-12-17 · Hardening Keamanan + Sistem Versi & Worklog
+
+**Status:** ✅ terverifikasi — lint 97 file OK, **57/57 tes E2E PASS** di PHP 8.2.32 dan 8.3.32.
+
+### 🔐 Keamanan (2 perbaikan + 1 hardening)
+1. **Logout portal client kini wajib token CSRF** (`index.php` route `logout`) — sebelumnya GET
+   tanpa token memungkinkan *logout-forcing lintas situs* (`<img src="…/logout">` di situs lain
+   memaksa logout korban). Token salah/absen → sesi dipertahankan, redirect ke `/client`.
+   — *file: `index.php`, `pages/client.php`*
+2. **Logout CMS admin kini wajib token CSRF** (`admin/index.php?logout=1`) — pola yang sama,
+   token salah → tetap di dashboard. — *file: `admin/index.php`, `admin/inc/layout.php`*
+3. **SVG upload di-sandbox** — `storage/uploads/.htaccess` kini memasang
+   `Content-Security-Policy: default-src 'none'; sandbox` khusus file `.svg`, memblokir script
+   bawaan SVG bila file dibuka langsung. — *file: `storage/uploads/.htaccess`*
+
+### 🏷️ Sistem Versi & Proses
+- Konstanta `\JW\JW_VERSION = '1.2.0'` di `includes/bootstrap.php` (sumber kebenaran versi).
+- Badge versi tampil di **footer publik** (`includes/components.php`) dan **header CMS**
+  (`admin/inc/layout.php`) + badge shields.io di README.
+- **WORKLOG.md dibuat** — kebijakan pencatatan perubahan + retrospektif v0.x → v1.2.0.
+- README: badge Versi, seksi *Catatan Perubahan*, jumlah tes 54 → **57**.
+
+### 🧪 Tes Baru (+3, total 57)
+- Logout tanpa token ditolak (sesi client bertahan, redirect ke `/client`).
+- Sesi client masih aktif setelah penolakan.
+- Badge versi `v1.2.0` tampil di footer beranda (curl `--retry 3 --retry-connrefused`
+  — tahan terhadap transien connection-refused dari built-in server).
+- **Cleanup anti-zombi** di akhir suite: server dev milik suite dimatikan via
+  `SERVER_PID` — mencegah proses liar memegang port 8099 antar sesi.
+
+### 🛠️ Catatan Kejujuran Rekayasa (sesi debugging rilis ini)
+Tiga kejanggalan ditemukan & diakarinya saat verifikasi (bukan bug aplikasi):
+1. **Server zombi**: `pkill -f "php -S …"` tidak pernah match karena binary bernama
+   `php82` — server lama tetap memegang port dan menjawab tes dengan kode basi.
+   → dibunuh by-PID (`ss -tlnp`) + cleanup `SERVER_PID` di suite.
+2. **Duplikat konstanta**: rerun skrip rilis menyisipkan `const JW_VERSION` dua kali
+   → warning PHP mencemari output sebelum header → semua redirect rusak. → dedupe;
+   pelajaran: skrip rilis wajib idempoten-true (cek konten hasil, bukan anchor).
+3. **Namespace**: `admin/inc/layout.php` & `pages/client.php` hanya mengimpor
+   sebagian fungsi (`use function JW\{e, url, …}`) tanpa `csrf_token` — pemanggilan
+   unqualified fatal. → solusi antizamannya: panggil fully-qualified `\JW\…`.
+
+### 📁 File berubah (9 + 1 baru)
+`includes/bootstrap.php` · `index.php` · `pages/client.php` · `admin/index.php` ·
+`admin/inc/layout.php` · `includes/components.php` · `storage/uploads/.htaccess` ·
+`tests/e2e.sh` · `README.md` (+ **`WORKLOG.md`** baru — file ini)
+
+---
+
+## v1.1.0 — 2026-12-17 · Target PHP 8.2 + Pembersihan Repo (`12c6c07`)
+
+- **Verifikasi dengan PHP 8.2 asli** (static binary 8.2.32): lint 97 file + 54/54 tes E2E PASS —
+  kompatibilitas terbukti, bukan asumsi. Audit fitur 8.3-only: nol.
+- 19 referensi versi 8.3 → 8.2 (README, .htaccess, deploy.sh, .cpanel.yml, docs, footer,
+  copy marketing menjadi "PHP 8.2/8.3").
+- **Guard versi** di `bootstrap.php`: PHP < 8.2 → pesan jelas (cPanel → Select PHP Version).
+- **Fix bug path gambar** (ditemukan saat audit): `coverImage` post & gambar portfolio kini
+  `/assets/img/…` (sebelumnya `/blog|/portfolio/…jpg` yang 404 pasca-migrasi) + rewrite
+  `.htaccess` untuk kompatibilitas data lama di DB produksi (teruji HTTP 200).
+- Cleanup: hapus 3 seed JSON kosong (`coupons`, `faqs`, `knowledge_categories`),
+  sinkronkan `mk_test_admin`, bersihkan runtime lokal (`db/`, `ratelimit.json`),
+  normalisasi file mode 644/755.
+- `tests/e2e.sh` mendukung env `PHP_BIN` (fallback default: PHP 8.2).
+
+## v1.0.0 — 2026-12-17 · Rewrite Total: Pure PHP (`ddd25f4`)
+
+- Migrasi total Next.js → **PHP murni tanpa build step** (97 file PHP, 0 dependensi runtime).
+- Website lengkap: home, pricing, layanan (hosting/VPS/domain/builder AI), blog 5 artikel,
+  portfolio 7 karya, tentang, kontak — desain shadcn purple/gold, responsif penuh.
+- **CMS admin** (login bcrypt + rate limit): posts, knowledge base, media, customers,
+  orders, invoices, tickets, settings — CSRF di semua form POST.
+- **Portal client**: register/login, dashboard, invoice, tiket dukungan.
+- **Cart → checkout → invoice** (nomor INV acak anti-race), rate limit kontak,
+  SEO lengkap (JSON-LD, sitemap 45 URL, RSS), autodeploy cPanel (`.cpanel.yml` + `deploy.sh`),
+  API REST `hosting-api/` (50 endpoint, 40 tabel).
+- Suite E2E pertama: **54 tes PASS**.
+
+## v0.x — Era Next.js (warisan)
+
+- `565a44b` baseline awal · `021eff0` · `522f009` — iterasi pipeline & konten era Next.js.
+- Diarsipkan sebagai sejarah; runtime Node.js telah dihapus sepenuhnya sejak v1.0.0.

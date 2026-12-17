@@ -19,7 +19,7 @@ $SEO = JW\seo(['title' => 'Client Area', 'path' => '/client', 'noindex' => true]
       <?php foreach ($tabs as $slug => [$ic, $label]): ?>
       <a href="<?= e(url('client/' . $slug)) ?>" class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium <?= $tab === $slug ? 'bg-primary text-primary-foreground' : 'hover:bg-muted' ?>"><?= icon($ic, 'h-4 w-4') ?> <?= e($label) ?></a>
       <?php endforeach; ?>
-      <a href="<?= e(url('logout')) ?>" class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-muted"><?= icon('x', 'h-4 w-4') ?> Keluar</a>
+      <a href="<?= e(url('logout') . '?t=' . \JW\csrf_token()) ?>" class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-muted"><?= icon('x', 'h-4 w-4') ?> Keluar</a>
     </aside>
     <div class="lg:col-span-3">
     <?php if ($tab === 'dashboard'): ?>

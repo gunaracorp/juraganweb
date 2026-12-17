@@ -110,9 +110,18 @@ CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %
 echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Checkout → invoice ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Checkout ($CODE)"; }
 checkjar /tmp/jar2.txt "Invoice muncul" "/client/invoices" "INV-"
 
+# --- HARDENING: logout wajib token CSRF + badge versi ---
+CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE/logout")
+echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Logout tanpa token ditolak ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Logout guard ($CODE)"; }
+checkjar /tmp/jar2.txt "Sesi client masih aktif" "/client" "Dashboard"
+CODE=$(curl -s --retry 3 --retry-connrefused --retry-delay 1 -o /tmp/last.html -w "%{http_code}" "$BASE/")
+[ "$CODE" = "200" ] && grep -q "v1.2.0" /tmp/last.html && { PASS=$((PASS+1)); echo "  ✓ Badge versi v1.2.0 di footer (200)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Badge versi ($CODE)"; }
+
 echo "=== API PHP (hosting-api) ==="
 checkjar "" "API posts (JSON terkontrol)" "/api/posts" "\"ok\""
 
 echo
+# Beres-beres: matikan server dev milik suite (anti-zombi)
+[ -n "${SERVER_PID:-}" ] && kill "$SERVER_PID" 2>/dev/null
 echo "=== HASIL: $PASS PASS, $FAIL FAIL ==="
 exit $FAIL

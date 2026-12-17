@@ -77,8 +77,12 @@ switch ($segments[0] ?? '') {
         break;
 
     case 'logout':
-        Auth::logout_customer();
-        JW\redirect('/');
+        // Anti logout-forcing lintas situs: token CSRF wajib di query string
+        if (hash_equals(\JW\csrf_token(), (string) ($_GET['t'] ?? ''))) {
+            Auth::logout_customer();
+            JW\redirect('/');
+        }
+        JW\redirect('client'); // token salah/absen → sesi dipertahankan
         break;
 
     case 'admin':

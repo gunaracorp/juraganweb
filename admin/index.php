@@ -14,7 +14,13 @@ use JW\Auth, JW\Content, JW\DB;
 $page = (string) ($_GET['page'] ?? 'dashboard');
 
 // logout
-if (isset($_GET['logout'])) { Auth::adminLogout(); redirect('admin/login'); }
+if (isset($_GET['logout'])) {
+    if (hash_equals(csrf_token(), (string) ($_GET['t'] ?? ''))) {
+        Auth::adminLogout();
+        redirect('admin/login');
+    }
+    redirect('admin'); // token salah/absen → tetap login
+}
 
 // guard
 if (!Auth::admin()) redirect('admin/login');

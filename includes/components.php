@@ -145,7 +145,7 @@ function footer(?array $customer = null): string
 <div class="border-t border-border">
   <div class="container mx-auto flex flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs text-muted-foreground sm:flex-row">
     <p>© ' . $year . ' ' . e(config('app.name')) . ' — ' . e(config('app.company')) . '. Seluruh hak cipta.</p>
-    <p>Dibangun dengan <span class="font-semibold text-foreground">PHP 8.2 murni</span> · 100% shared hosting · tanpa Node.js · <a class="underline hover:text-foreground" href="' . e(url('admin/login')) . '">CMS</a></p>
+    <p>Dibangun dengan <span class="font-semibold text-foreground">PHP 8.2 murni</span> · 100% shared hosting · tanpa Node.js · v' . e(JW_VERSION) . ' · <a class="underline hover:text-foreground" href="' . e(url('admin/login')) . '">CMS</a></p>
   </div>
 </div>
 </footer>';

@@ -14,6 +14,9 @@ if (PHP_VERSION_ID < 80200) {
     exit('JuraganWebsite memerlukan PHP >= 8.2. Aktifkan via cPanel → Select PHP Version → 8.2 atau 8.3.');
 }
 
+// Versi aplikasi (SemVer) — WAJIB naik di setiap perubahan; catat di WORKLOG.md
+const JW_VERSION = '1.2.0';
+
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/db.php';
