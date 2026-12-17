@@ -11,10 +11,10 @@ $pdo = new PDO('sqlite:' . $dbFile);
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $map = [
-    'posts' => 'Post', 'knowledge' => 'KnowledgeArticle', 'knowledge_categories' => 'KnowledgeCategory',
+    'posts' => 'Post', 'knowledge' => 'KnowledgeArticle',
     'competitors' => 'Competitor', 'service_packages' => 'ServicePackage', 'services' => 'Service',
     'portfolios' => 'Portfolio', 'testimonials' => 'Testimonial', 'settings' => 'Setting',
-    'domain_tlds' => 'DomainTld', 'coupons' => 'Coupon', 'customers' => 'Customer',
+    'domain_tlds' => 'DomainTld', 'customers' => 'Customer',
     'orders' => 'Order', 'invoices' => 'Invoice', 'tickets' => 'Ticket',
 ];
 foreach ($map as $name => $table) {

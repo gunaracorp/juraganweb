@@ -1,7 +1,7 @@
 #!/bin/bash
-# Test suite end-to-end JuraganWebsite PHP (PHP 8.3 static binary + sqlite dev DB)
+# Test suite end-to-end JuraganWebsite PHP (PHP 8.2 static binary + sqlite dev DB)
 set -u
-PHP=$(command -v php || echo /home/z/my-project/scripts/php-bin/php)
+PHP="${PHP_BIN:-$(command -v php || echo /home/z/my-project/scripts/php-bin/php82)}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT=8099
 BASE="http://127.0.0.1:$PORT"

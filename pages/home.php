@@ -93,7 +93,7 @@ $svcIcons = ['website-company-profile' => 'layout', 'toko-online' => 'cart', 'la
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     <?= feature_item('shield', 'Garansi Uang Kembali 30 Hari', 'Tidak puas dengan layanan? Kami kembalikan 100% dana tanpa pertanyaan berbelit.') ?>
     <?= feature_item('headphones', 'Support Lokal Bahasa Indonesia', 'WhatsApp, tiket, dan email — dijawab manusia Indonesia, bukan bot template.') ?>
-    <?= feature_item('zap', 'Performa Nyata, Terukur', 'LiteSpeed, NVMe, dan PHP 8.3 — kami kirim hasil benchmark sebelum- sesudah untuk tiap project.') ?>
+    <?= feature_item('zap', 'Performa Nyata, Terukur', 'LiteSpeed, NVMe, dan PHP 8.2/8.3 — kami kirim hasil benchmark sebelum- sesudah untuk tiap project.') ?>
     <?= feature_item('lock', 'Data Aman & Backup Harian', 'Isolasi akun, WAF, malware scan, dan backup 30 hari di penyimpanan terpisah.') ?>
     <?= feature_item('file-text', 'Transparan & Dokumentasi Rapi', 'Laporan progres, akses repository, dan dokumentasi serah-terima — tidak ada black box.') ?>
     <?= feature_item('refresh', 'Bisa Diupdate Sendiri', 'CMS admin lengkap: tulis artikel, upload gambar, ubah teks — tanpa perlu programmer.') ?>

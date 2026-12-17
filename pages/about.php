@@ -20,7 +20,7 @@ $milestones = [
     ['2016', 'Resmikan PT', 'PT Digital Bisnis Manajemen — tim & layanan melembaga.'],
     ['2020', 'Era cloud & VPS', 'Infrastruktur cloud multi-zone untuk klien dengan traffic tinggi.'],
     ['2024', 'AI Website Builder', 'Prompt jadi website: UMKM bisa online dalam menit, bukan minggu.'],
-    ['2026', 'Pure PHP 8.3', 'Seluruh platform berjalan 100% PHP di shared hosting — murah, cepat, tanpa vendor lock.'],
+    ['2026', 'Pure PHP 8.2', 'Seluruh platform berjalan 100% PHP di shared hosting — murah, cepat, tanpa vendor lock.'],
 ];
 ?>
 <section class="border-b border-border bg-muted/40">

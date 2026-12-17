@@ -23,7 +23,7 @@ return [
         ],
         'usecases' => ['Company profile & bisnis lokal', 'Blog & media online', 'Toko online WooCommerce', 'Landing page kampanye iklan', 'Website sekolah & organisasi', 'Aplikasi PHP custom'],
         'faqs' => [
-            ['q' => 'Apakah cocok untuk WordPress?', 'a' => 'Sangat cocok. Server kami sudah di-tuning khusus WordPress (LiteSpeed Cache, PHP 8.3, OPcache) — install 1 klik dari cPanel dan langsung cepat.'],
+            ['q' => 'Apakah cocok untuk WordPress?', 'a' => 'Sangat cocok. Server kami sudah di-tuning khusus WordPress (LiteSpeed Cache, PHP 8.2/8.3, OPcache) — install 1 klik dari cPanel dan langsung cepat.'],
             ['q' => 'Apakah ada garansi?', 'a' => 'Ada garansi uang kembali 30 hari tanpa pertanyaan, plus garansi uptime 99,9% yang terukur di status page.'],
             ['q' => 'Bisa migrasi dari hosting lama?', 'a' => 'Gratis! Tim kami memindahkan file, database, dan email dari hosting lama Anda tanpa downtime berarti.'],
             ['q' => 'Berapa website per paket?', 'a' => 'Hosting Single untuk 1 website, Standard untuk 10, dan Pro unlimited. Semua paket sudah termasuk SSL dan domain gratis 1 tahun untuk paket tahunan.'],
@@ -162,7 +162,7 @@ return [
             ['zap', 'LiteSpeed + LSCache', 'Konversi loading 3-10× lebih cepat; skor PageSpeed 90+ di theme standar.'],
             ['refresh', 'Auto-Update & Staging', 'Core/plugin update otomatis dengan staging site untuk uji sebelum live.'],
             ['shield', 'Malware Scanner', 'Scan harian + cleanup otomatis bila terinfeksi — wp-admin aman.'],
-            ['gauge', 'PHP 8.3 + OPcache', 'Versi PHP terbaru yang bisa diubah per-domain dari cPanel.'],
+            ['gauge', 'PHP 8.2/8.3 + OPcache', 'Versi PHP modern yang bisa diubah per-domain dari cPanel.'],
             ['headphones', 'WP Support Indonesia', 'Bingung plugin? Error white screen? Tim WP kami siap bantu — termasuk paket Pro.'],
         ],
         'usecases' => ['Blog & majalah online', 'Company profile', 'Toko online WooCommerce', 'Landing page Elementor', 'Membership & kursus online'],

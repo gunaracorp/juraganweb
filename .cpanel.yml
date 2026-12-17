@@ -1,7 +1,7 @@
 ---
 # cPanel Git Version Control — dieksekusi setiap repositori ter-update
 # (webhook GitHub maupun pull manual).
-# Arsitektur: PURE PHP 8.3 — tanpa build, tanpa Node.js.
+# Arsitektur: PURE PHP 8.2 — tanpa build, tanpa Node.js.
 # Alur: deploy.sh menyalin aplikasi PHP ke public_html dalam ±10 detik.
 deployment:
   tasks:

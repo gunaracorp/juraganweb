@@ -1,5 +1,5 @@
 # ============================================================
-# JuraganWebsite — Pure PHP 8.3 (shared hosting / cPanel)
+# JuraganWebsite — Pure PHP 8.2 (shared hosting / cPanel)
 # Apache melayani semuanya: site PHP, API PHP, aset statis.
 # ============================================================
 
@@ -15,6 +15,10 @@ Options -Indexes
   # Akses langsung /hosting-api/<endpoint> juga didukung
   RewriteRule ^hosting-api/([a-z0-9\-]+)/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1-$2 [QSA,L]
   RewriteRule ^hosting-api/([a-z0-9\-]+)/?$ hosting-api/index.php?endpoint=$1 [QSA,L]
+
+  # --- Kompatibilitas path gambar lama (data DB sebelum migrasi assets/) ---
+  RewriteRule ^blog/(.+(?:jpg|jpeg|png|webp|gif))$ assets/img/blog/$1 [L]
+  RewriteRule ^portfolio/(.+(?:jpg|jpeg|png|webp|gif))$ assets/img/portfolio/$1 [L]
 
   # --- SEO feeds dinamis ---
   RewriteRule ^sitemap\.xml$ sitemap.php [QSA,L]

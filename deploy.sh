@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# deploy.sh — JuraganWebsite autodeploy cPanel (Pure PHP 8.3)
+# deploy.sh — JuraganWebsite autodeploy cPanel (Pure PHP 8.2)
 # Dipanggil .cpanel.yml setiap repositori ter-update.
 # TANPA BUILD: hanya menyalin file aplikasi ke public_html.
 # Override lewat .deploy.env: STATIC_TARGET, SKIP_COPY=1

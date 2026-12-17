@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=JuraganWebsite&fontSize=52&fontColor=ffffff&animation=fadeIn&desc=Super%20Web%20App%20PHP%208.3%20%C2%B7%20Shared%20Hosting%20Native%20%C2%B7%20Sejak%202007&descSize=18&descAlignY=68" width="100%" alt="JuraganWebsite"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=JuraganWebsite&fontSize=52&fontColor=ffffff&animation=fadeIn&desc=Super%20Web%20App%20PHP%208.2%20%C2%B7%20Shared%20Hosting%20Native%20%C2%B7%20Sejak%202007&descSize=18&descAlignY=68" width="100%" alt="JuraganWebsite"/>
 
-<a href="https://juraganwebsite.web.id"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans:wght@700;800&size=26&duration=2800&pause=900&color=7C3AED&center=true&vCenter=true&random=false&width=760&height=70&lines=Bukan+HTML+statis.+Bukan+Node+server.+PHP+8.3+MURNI.;Website+%2B+Hosting+%2B+CMS+Terrangin+di+Satu+Repo;Push+GitHub+%E2%86%92+Langsung+Live+di+cPanel" alt="Typing SVG"/></a>
+<a href="https://juraganwebsite.web.id"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans:wght@700;800&size=26&duration=2800&pause=900&color=7C3AED&center=true&vCenter=true&random=false&width=760&height=70&lines=Bukan+HTML+statis.+Bukan+Node+server.+PHP+8.2+MURNI.;Website+%2B+Hosting+%2B+CMS+Terrangin+di+Satu+Repo;Push+GitHub+%E2%86%92+Langsung+Live+di+cPanel" alt="Typing SVG"/></a>
 
-[![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/)
+[![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.2/)
 [![No Node.js](https://img.shields.io/badge/Node.js-Tidak%20Dibutuhkan-cb3837?style=for-the-badge&logo=nodedotjs&logoColor=white)](#-arsitektur)
 [![Hosting](https://img.shields.io/badge/Shared%20Hosting-cPanel-F5A623?style=for-the-badge&logo=cpanel&logoColor=white)](#-deploy)
 [![Tests](https://img.shields.io/badge/E2E%20Tests-54%2F54%20PASS-22C55E?style=for-the-badge&logo=checkmarx&logoColor=white)](#-testing)
@@ -29,13 +29,13 @@
 
 ## 🌟 Tentang
 
-**JuraganWebsite** adalah platform all-in-one — jasa pembuatan website, hosting, VPS, domain, SSL, email bisnis, dan website builder AI — yang berjalan **100% PHP 8.3 murni di shared hosting/cPanel**. Tanpa Node.js, tanpa build step, tanpa VPS: upload → langsung jalan.
+**JuraganWebsite** adalah platform all-in-one — jasa pembuatan website, hosting, VPS, domain, SSL, email bisnis, dan website builder AI — yang berjalan **100% PHP 8.2 murni di shared hosting/cPanel**. Tanpa Node.js, tanpa build step, tanpa VPS: upload → langsung jalan.
 
 <div align="center">
 
 | Kebutuhan | JuraganWebsite |
 |:---|:---|
-| 🖥️ Server | Apache + **PHP ≥ 8.1** (rekomendasi 8.3) — standar semua cPanel |
+| 🖥️ Server | Apache + **PHP ≥ 8.2** (8.2 & 8.3 keduanya didukung) — standar semua cPanel |
 | 🗄️ Database | MySQL (produksi) · SQLite (dev) · **JSON seed (tanpa DB pun jalan!)** |
 | 💾 Build step | **NOL** — `git push` = langsung deploy |
 | 💰 Biaya infra | Cukup hosting biasa Rp 30–50 ribu/bulan |
@@ -110,7 +110,7 @@ flowchart LR
 
 | Layer | Teknologi | Keterangan |
 |---|---|---|
-| **Frontend** | PHP 8.3 template + Tailwind (pre-compiled) | Desain shadcn purple/gold, responsif penuh |
+| **Frontend** | PHP 8.2 template + Tailwind (pre-compiled) | Desain shadcn purple/gold, responsif penuh |
 | **Interaksi** | Vanilla JS (`jw.js`) | Menu mobile, filter paket, flash toast |
 | **Backend** | Front controller + `ContentStore` | Router PRG, sesi, CSRF |
 | **Database** | MySQL `jw_*` (40 tabel) | Sama dengan API — satu sumber kebenaran |
@@ -223,21 +223,21 @@ GET  /api/competitors           # data 16 provider
 php -l index.php
 
 # Server lokal
-php -S 127.0.0.1:8099 tests/router-local.php
+PHP_BIN=/path/php82 php -S 127.0.0.1:8099 tests/router-local.php
 
-# Suite end-to-end
-bash tests/e2e.sh   # 54 pengujian
+# Suite end-to-end (PHP_BIN opsional; default: php di PATH)
+PHP_BIN=/path/php82 bash tests/e2e.sh   # 54 pengujian
 ```
 
 <div align="center">
 
-**54/54 PASS** — 31 halaman · JSON-LD · sitemap 45 URL · RSS · CMS login→modul · portal client · cart→checkout→invoice · API
+**54/54 PASS di PHP 8.2 & 8.3** — 31 halaman · JSON-LD · sitemap 45 URL · RSS · CMS login→modul · portal client · cart→checkout→invoice · API
 
 </div>
 
 ## 🗺️ Roadmap
 
-- [x] Migrasi total Next.js → **PHP 8.3 murni**
+- [x] Migrasi total Next.js → **PHP 8.2 murni**
 - [x] CMS admin 10 modul + keamanan berlapis
 - [x] Portal client + checkout + invoice otomatis
 - [x] SEO level enterprise + AI crawler

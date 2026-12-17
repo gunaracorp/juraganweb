@@ -1,7 +1,7 @@
 <?php
 /**
  * ============================================================
- * JuraganWebsite — Pure PHP 8.3 · Front Controller & Router
+ * JuraganWebsite — Pure PHP 8.2 · Front Controller & Router
  * 100% shared hosting friendly: Apache + PHP, tanpa Node.js.
  * Semua request non-file masuk ke sini (lihat .htaccess).
  * ============================================================

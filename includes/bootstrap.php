@@ -7,6 +7,13 @@ declare(strict_types=1);
 
 namespace JW;
 
+// Guard versi: aplikasi ditargetkan PHP >= 8.2 (diverifikasi di 8.2 & 8.3)
+if (PHP_VERSION_ID < 80200) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('JuraganWebsite memerlukan PHP >= 8.2. Aktifkan via cPanel → Select PHP Version → 8.2 atau 8.3.');
+}
+
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/db.php';

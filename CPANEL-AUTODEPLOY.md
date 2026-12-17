@@ -1,4 +1,4 @@
-# Autodeploy cPanel — JuraganWebsite (Pure PHP 8.3)
+# Autodeploy cPanel — JuraganWebsite (Pure PHP 8.2)
 
 Aplikasi ini **100% PHP murni** — tanpa build step, tanpa Node.js, tanpa npm. Deploy = menyalin file. Itu saja.
 
@@ -79,4 +79,4 @@ SKIP_COPY=1                                # pull saja, jangan salin
 - **Jangan pernah menaruh kredensial** di file yang di-commit — cukup di `config.local.php`.
 - `deploy.sh` menyalin daftar eksplisit (index.php, admin/, assets/, content/, hosting-api/, includes/, pages/, dst.) — folder `storage/` produksi **tidak pernah ditimpa**, jadi upload media & data aman.
 - deploy gagal tidak merusak situs lama — file hanya ditimpa setelah pull sukses.
-- PHP ≥ 8.1 wajib (cPanel → Select PHP Version → 8.1/8.3). Tidak perlu Node.js sama sekali.
+- PHP ≥ 8.2 wajib (cPanel → Select PHP Version → 8.2/8.3). Tidak perlu Node.js sama sekali.
