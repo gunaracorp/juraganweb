@@ -115,6 +115,26 @@ check "security.txt RFC 8615" "/.well-known/security.txt" "Contact:"
 check "install.php: guard sudah-terinstal" "/install.php" "sudah terinstal"
 check "install.php: force=1 buka form" "/install.php?force=1" "Jalankan Instalasi"
 
+# --- DRAFT-LEAK + TICKET-THROTTLE ---
+TOKA=$(curl -s -b /tmp/jar.txt -c /tmp/jar.txt "$BASE/admin?page=post-form" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+curl -s -b /tmp/jar.txt -c /tmp/jar.txt -o /dev/null -X POST "$BASE/admin?page=posts" \
+  --data-urlencode "action=save" --data-urlencode "id=" \
+  --data-urlencode "titleId=Draft Leak Test" --data-urlencode "contentId=Isi draft rahasia" \
+  --data-urlencode "_csrf=$TOKA"
+curl -s -o /tmp/last.html "$BASE/blog/draft-leak-test"
+grep -q "Artikel Tidak Ditemukan" /tmp/last.html \
+  && { PASS=$((PASS+1)); echo "  ✓ Draft tak terlihat publik (artikel 404)"; } \
+  || { FAIL=$((FAIL+1)); echo "  ✗ DRAFT LEAK!"; }
+
+for i in 1 2 3 4 5 6 7 8 9 10 11; do
+  curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -X POST "$BASE/client/tickets" \
+    --data-urlencode "subject=Tiket uji $i" --data-urlencode "message=Isi tiket uji ke-$i" \
+    --data-urlencode "_csrf=$TOKEN3"
+done
+grep -q "Terlalu banyak" <(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt "$BASE/client/tickets") \
+  && { PASS=$((PASS+1)); echo "  ✓ Tiket throttle aktif (11 tiket → ditahan)"; } \
+  || { FAIL=$((FAIL+1)); echo "  ✗ Ticket throttle"; }
+
 # --- CONTACT-THROTTLE + NEWSLETTER-THROTTLE (rate limit form publik) ---
 rm -f storage/ratelimit.json
 curl -s -c /tmp/jar5.txt "$BASE/contact" > /dev/null

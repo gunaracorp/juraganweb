@@ -55,7 +55,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $slug = slugify(post('slug') ?: $title);
             // pastikan slug unik
             $n = 2;
-            while (Content::post($slug) !== null && Content::post($slug)['id'] !== $id) {
+            while (Content::post($slug, false) !== null && Content::post($slug, false)['id'] !== $id) {
                 $slug = slugify(post('slug') ?: $title) . '-' . $n++;
             }
             if ($id !== '') {
@@ -87,6 +87,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $id = post('id'); $title = post('titleId');
             if ($title === '') { flash(null, 'Judul wajib diisi.'); redirect('admin?page=knowledge-form' . ($id ? "&id={$id}" : '')); }
             $slug = slugify(post('slug') ?: $title);
+            // anti-collision slug (setara posts) — draft pun mengunci slug
+            $n = 2;
+            while (Content::knowledgeArticle($slug, false) !== null && Content::knowledgeArticle($slug, false)['id'] !== $id) {
+                $slug = slugify(post('slug') ?: $title) . '-' . $n++;
+            }
             $data = [
                 'titleId' => $title, 'titleEn' => post('titleEn') ?: $title,
                 'excerptId' => post('excerptId'), 'excerptEn' => post('excerptId'),

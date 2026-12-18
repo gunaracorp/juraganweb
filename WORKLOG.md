@@ -14,6 +14,48 @@
 
 ---
 
+## v1.6.0 — 2026-12-18 · Fix Kebocoran Draft + Anti-Collision Slug Knowledge
+
+**Status:** ✅ terverifikasi — lint 98 file OK, **65/65 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.
+
+### 🐛 Bugfix (3)
+1. **Kebocoran draft via URL langsung** — `Content::post($slug)` dan
+   `Content::knowledgeArticle($slug)` (mode DB) tidak menyaring `published`:
+   artikel/knowledge berstatus draft tampil penuh di `/blog/{slug}` &
+   `/knowledge/{slug}` (lengkap dengan Article schema & ogType=article) hanya
+   dengan tahu URL-nya. Kini keduanya menerima `bool $publishedOnly = true` —
+   publik hanya melihat terbitan; daftar blog/RSS/sitemap sudah aman sejak awal.
+2. **Slug knowledge bisa duplikat** — simpanan post admin punya anti-collision
+   (`-2`, `-3`), tapi knowledge TIDAK → dua artikel bisa berebut satu URL.
+   Kini loop setara ditambahkan di simpanan knowledge admin.
+3. **Throttle tiket support** — `/client/tickets` kini maks. 10 tiket/10 menit
+   per sesi (`Auth::throttle('ticket', 10)`), konsisten dengan contact/newsletter
+   (v1.5.0).
+
+### 🔧 Dampak Admin (perilaku baru yang benar)
+- Anti-collision admin kini memakai `publishedOnly=false`: draft PUN mengunci
+  slug — post terbit tidak bisa merebut slug draft yang ada.
+- Fallback JSON-mode `knowledgeArticle` tetap published-only (mode JSON tanpa
+  penulisan admin → draft tidak eksis) — didokumentasikan inline.
+
+### 🔍 Hasil Audit Round-5 (yang terbukti SEHAT — tidak diubah)
+Upload media: filename server-generated random + mime whitelist + cap 5MB ✓ ·
+endpoint cron `require_auth()` ✓ · escaping tiket `e()` penuh ✓ ·
+`Content::posts()` sudah publishedOnly default ✓.
+
+### 🧪 Tes Baru (+2, total 65)
+- Draft dibuat via admin (published=0) → `/blog/draft-leak-test` →
+  "Artikel Tidak Ditemukan" (bukan konten draft).
+- 11 POST tiket → ke-11 ditahan (grep flash).
+- (Fix harness: variabel checkout bernama `TOKEN3`, bukan `TOK3` — `set -u`
+  langsung menangkapnya.)
+
+### 📁 File berubah (5)
+`includes/content.php` · `admin/index.php` · `includes/bootstrap.php` ·
+`tests/e2e.sh` · `README.md` (+ WORKLOG.md ini)
+
+---
+
 ## v1.5.0 — 2026-12-18 · Anti-Spam Form Publik + Cap Email Schema-Safe
 
 **Status:** ✅ terverifikasi — lint 98 file OK, **63/63 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.

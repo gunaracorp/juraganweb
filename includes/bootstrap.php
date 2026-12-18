@@ -15,7 +15,7 @@ if (PHP_VERSION_ID < 80200) {
 }
 
 // Versi aplikasi (SemVer) — WAJIB naik di setiap perubahan; catat di WORKLOG.md
-const JW_VERSION = '1.5.0';
+const JW_VERSION = '1.6.0';
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
@@ -317,6 +317,10 @@ function routes_post(string $path): void
             if ($c === null) redirect('login');
             $subject = post('subject'); $msg = post('message');
             if ($subject === '' || $msg === '') { flash(null, 'Subjek dan pesan wajib diisi.'); redirect('client/tickets'); }
+            if (!Auth::throttle('ticket', 10)) {
+                flash(null, 'Terlalu banyak tiket dari sesi ini — coba lagi dalam 10 menit.');
+                redirect('client/tickets');
+            }
             $num = 'TKT-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
             $now = date('Y-m-d H:i:s');
             if (DB::driver() !== 'none') {

@@ -92,12 +92,13 @@ final class Content
         );
     }
 
-    public static function post(string $slug): ?array
+    public static function post(string $slug, bool $publishedOnly = true): ?array
     {
         $slug = strtolower($slug);
-        $rows = self::fromDb('posts', 'LOWER(slug) = ?', [strtolower($slug)]);
+        $where = 'LOWER(slug) = ?' . ($publishedOnly ? " AND published = 1 AND status = 'published'" : '');
+        $rows = self::fromDb('posts', $where, [strtolower($slug)]);
         if ($rows === null) {
-            foreach (self::posts(0, false) as $p) {
+            foreach (self::posts(0, $publishedOnly) as $p) {
                 if (strtolower((string) $p['slug']) === $slug) return $p;
             }
             return null;
@@ -113,10 +114,13 @@ final class Content
             'knowledge', fn ($r) => ($r['published'] ?? 0) == 1);
     }
 
-    public static function knowledgeArticle(string $slug): ?array
+    public static function knowledgeArticle(string $slug, bool $publishedOnly = true): ?array
     {
         $slug = strtolower($slug);
-        $rows = self::fromDb('knowledge', 'LOWER(slug) = ?', [strtolower($slug)]);
+        // JSON-mode fallback memakai knowledge() (published saja) — di mode JSON
+        // tidak ada penulisan admin, sehingga draft tidak eksis.
+        $where = 'LOWER(slug) = ?' . ($publishedOnly ? ' AND published = 1' : '');
+        $rows = self::fromDb('knowledge', $where, [strtolower($slug)]);
         if ($rows === null) {
             foreach (self::knowledge() as $k) {
                 if (strtolower((string) $k['slug']) === $slug) return $k;
