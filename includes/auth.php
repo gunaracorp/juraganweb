@@ -129,6 +129,21 @@ final class Auth
         }
     }
 
+    /** Sesi admin idle > \$seconds (default 2 jam) → auto-logout + flash. */
+    public static function adminIdleGuard(int $seconds = 7200): void
+    {
+        if (($_SESSION['admin'] ?? null) === null) return;
+        $now = time();
+        $last = (int) ($_SESSION['admin_last'] ?? $now);
+        if ($now - $last > $seconds) {
+            self::adminLogout();
+            flash(null, 'Sesi berakhir karena tidak aktif — silakan masuk kembali.');
+            redirect('admin/login');
+        }
+        $_SESSION['admin_last'] = $now;
+    }
+
+
     public static function logout_customer(): void
     {
         unset($_SESSION['customer']);

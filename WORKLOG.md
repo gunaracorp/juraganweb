@@ -14,6 +14,46 @@
 
 ---
 
+## v1.4.0 — 2026-12-18 · Guard Installer, security.txt RFC 8615, Timeout Sesi Admin
+
+**Status:** ✅ terverifikasi — lint 98 file OK, **61/61 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.
+
+### ✨ Fitur & Hardening (3)
+1. **Guard installer** (`install.php`) — bila admin default sudah ada di database,
+   installer menampilkan banner "✅ Sistem sudah terinstal" dan menolak form
+   (bypass sadar: `?force=1`; data aman — seed hanya mengisi tabel kosong).
+2. **`/.well-known/security.txt`** (RFC 8615) — Contact, Expires (wajib dirotasi
+   sebelum 2027-12-31), Preferred-Languages, Canonical. Dilayani sebagai file
+   statis (Apache `!-f` ✓, php -S ✓).
+3. **Timeout sesi admin** (`Auth::adminIdleGuard()`) — sesi CMS idle > 2 jam
+   → auto-logout + flash; dipasang di `admin/index.php` (semua halaman CMS).
+
+### 🔍 Hasil Audit Round-3 (yang terbukti SEHAT — tidak diubah)
+- Footer tahun kini `date('Y')` dinamis ✓ · timezone Asia/Jakarta efektif ✓ ·
+  seed installer idempoten (skip tabel terisi + INSERT IGNORE) ✓ ·
+  rewrite `.htaccess` mengecualikan file nyata (`!-f`/`!-d`) ✓.
+
+### 🧪 Tes Baru (+3, total 61)
+- security.txt 200 + berisi `Contact:` · guard installer tampil · `?force=1`
+  membuka form. Suite kini multi-worker (`PHP_CLI_SERVER_WORKERS=4`) + semua
+  cek curl ber-retry — imun flakiness connection-refused.
+
+### 🛠️ Catatan Kejujuran Rekayasa (sesi debugging rilis ini)
+1. **Anchor rilis tak-idempoten**: skrip rerun menyisipkan `adminIdleGuard` dua
+   kali (anchor `a` tetap ada karena `b` memuatnya ulang) → "Cannot redeclare".
+   → dedupe by-signature; pelajaran: marker unik, bukan teks anchor, untuk cek
+   sudah-terpasang.
+2. **Bug argumen tes sendiri**: `check "" "nama" …` — padahal `check()` sudah
+   prepend jar kosong → nama tes kosong & URL menjadi teks berspasi → (000)
+   misterius 3 tes. Diagnosa via output format ✗ + cat -A; aplikasi tidak
+   pernah bermasalah.
+
+### 📁 File berubah (7 + 1 baru)
+`install.php` · `includes/auth.php` · `admin/index.php` · `.well-known/security.txt`
+(baru) · `tests/e2e.sh` · `includes/bootstrap.php` · `README.md` (+ WORKLOG.md ini)
+
+---
+
 ## v1.3.0 — 2026-12-18 · Bugfix Data & UX + Hardening + Cache Perf
 
 **Status:** ✅ terverifikasi — lint 97 file OK, **58/58 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.

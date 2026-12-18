@@ -1,0 +1,4 @@
+Contact: mailto:juraganwebsite10@gmail.com
+Expires: 2027-12-31T23:59:59+07:00
+Preferred-Languages: id, en
+Canonical: https://juraganwebsite.web.id/.well-known/security.txt

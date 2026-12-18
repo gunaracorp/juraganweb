@@ -7,6 +7,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 JW\Auth::boot();
+JW\Auth::adminIdleGuard(); // sesi admin idle > 2 jam → logout
 
 use function JW\{e, url, asset, redirect, post, csrf_check, flash, uid, slugify, config, money};
 use JW\Auth, JW\Content, JW\DB;

@@ -13,6 +13,25 @@ require_once __DIR__ . '/includes/bootstrap.php';
 use function JW\{config, e, url};
 use JW\DB;
 
+// Guard anti-re-run: bila admin default sudah ada di DB, tampilkan banner
+// 'sudah terinstal' dan tolak form (bisa dipaksa dengan ?force=1).
+$installed = DB::driver() !== 'none'
+    && DB::row('SELECT id FROM ' . DB::t('admins') . ' WHERE username = ?', [(string) config('admin.username')]) !== null;
+if ($installed && ($_GET['force'] ?? '') !== '1') {
+    header('Content-Type: text/html; charset=utf-8');
+    exit('<!doctype html><html lang="id"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<title>Instalasi — JuraganWebsite</title></head>'
+        . '<body style="font-family:system-ui,sans-serif;max-width:640px;margin:80px auto;padding:0 20px;line-height:1.6">'
+        . '<h1>✅ Sistem sudah terinstal</h1>'
+        . '<p>Admin default sudah ada di database — tidak ada yang perlu diinstal ulang.</p>'
+        . '<ul><li>Masuk CMS: <a href="' . e(url('admin/login')) . '">admin/login</a></li>'
+        . '<li><strong>Keamanan:</strong> hapus atau rename <code>install.php</code> dari server.</li></ul>'
+        . '<p style="color:#888">Instal ulang paksa? Tambahkan <code>?force=1</code> (data aman: seed hanya mengisi tabel kosong).</p>'
+        . '<p style="color:#888">v' . e(\JW\JW_VERSION) . '</p>'
+        . '</body></html>');
+}
+
 header('Content-Type: text/html; charset=utf-8');
 $done = false;
 $errors = [];

@@ -13,7 +13,7 @@ $PHP "$REPO/tests/mk_test_admin.php"
 
 # --- server ---
 if curl -s -o /dev/null "$BASE" 2>/dev/null; then :; else
-  $PHP -S 127.0.0.1:$PORT tests/router-local.php > /tmp/phpserver.log 2>&1 &
+  PHP_CLI_SERVER_WORKERS=4 $PHP -S 127.0.0.1:$PORT tests/router-local.php > /tmp/phpserver.log 2>&1 &
   SERVER_PID=$!
   sleep 1.2
 fi
@@ -22,7 +22,7 @@ check() { checkjar "" "$@"; }
 
 checkjar() { # $1 jar(kosong=publik), $2 nama, $3 url, $4 grep-opsional, $5 http-code-opsional
   local jar="${1:-}" name="$2" url="$3" grep_="${4:-}" expect="${5:-200}" code ok=1
-  local args=(-s -o /tmp/last.html -w "%{http_code}")
+  local args=(-s -o /tmp/last.html -w "%{http_code}" --retry 3 --retry-connrefused --retry-delay 1)
   [ -n "$jar" ] && args+=(-b "$jar" -c "$jar")
   code=$(curl "${args[@]}" "$BASE$url")
   [ "$code" = "$expect" ] || ok=0
@@ -109,6 +109,11 @@ checkjar /tmp/jar2.txt "Cart berisi" "/cart" "Hosting Single"
 CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %{redirect_url}" -X POST "$BASE/checkout" --data-urlencode "paymentMethod=transfer" --data-urlencode "_csrf=$TOKEN3")
 echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Checkout → invoice ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Checkout ($CODE)"; }
 checkjar /tmp/jar2.txt "Invoice muncul" "/client/invoices" "INV-"
+
+# --- SECURITY.TXT (RFC 8615) + GUARD INSTALLER ---
+check "security.txt RFC 8615" "/.well-known/security.txt" "Contact:"
+check "install.php: guard sudah-terinstal" "/install.php" "sudah terinstal"
+check "install.php: force=1 buka form" "/install.php?force=1" "Jalankan Instalasi"
 
 # --- NEWSLETTER: anti-duplikat (subscribe 2x tetap aman) ---
 curl -s -c /tmp/jar4.txt "$BASE/blog" > /dev/null
