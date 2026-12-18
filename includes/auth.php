@@ -129,6 +129,30 @@ final class Auth
         }
     }
 
+    /** Throttle form publik: tiap pemanggilan = 1 hit; true selama hit ke-$max
+     * dalam $window detik masih diizinkan. Berbeda dari allowAttempt (login):
+     * sukses TIDAK mereset counter — murni pembatas laju. */
+    public static function throttle(string $scope, int $max = 5, int $window = 600): bool
+    {
+        $f = self::rlFile();
+        @mkdir(dirname($f), 0755, true);
+        $data = [];
+        $h = @fopen($f, 'r');
+        if ($h) {
+            @flock($h, LOCK_SH);
+            $data = json_decode((string) stream_get_contents($h), true) ?: [];
+            @flock($h, LOCK_UN);
+            fclose($h);
+        }
+        $now = time();
+        $hits = array_values(array_filter($data[$scope] ?? [], fn ($t) => ($now - (int) $t) < $window));
+        $ok = count($hits) < $max;
+        $hits[] = $now;
+        $data[$scope] = $hits;
+        @file_put_contents($f, json_encode($data), LOCK_EX);
+        return $ok;
+    }
+
     /** Sesi admin idle > \$seconds (default 2 jam) → auto-logout + flash. */
     public static function adminIdleGuard(int $seconds = 7200): void
     {

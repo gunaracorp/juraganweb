@@ -14,6 +14,39 @@
 
 ---
 
+## v1.5.0 — 2026-12-18 · Anti-Spam Form Publik + Cap Email Schema-Safe
+
+**Status:** ✅ terverifikasi — lint 98 file OK, **63/63 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.
+
+### 🐛 Bugfix / Hardening (2)
+1. **Form publik tanpa pembatas laju** — `/contact` dan `/newsletter` bisa di-spam
+   tanpa batas (hanya login yang punya rate limiter sejak v1.2.0). Kini
+   `Auth::throttle($scope, $max, $window)`: contact maks. 8 pesan/10 menit,
+   newsletter maks. 5 langganan/10 menit per sesi — lebih dari itu ditahan dengan
+   flash ramah "Terlalu banyak … coba lagi dalam 10 menit". Berbeda dari
+   `allowAttempt` (login): hit sukses TIDAK mereset counter — murni pembatas laju.
+2. **Email > 160 karakter menghilang diam-diam** — kolom schema `VARCHAR(160)`;
+   MySQL non-strict memotong tanpa pesan. `is_valid_email()` kini menolak
+   `strlen > 160` sebelum insert (konsisten semua jalur: contact, newsletter,
+   register, client).
+
+### 🔍 Hasil Audit Round-4 (yang terbukti SEHAT — tidak diubah)
+- `robots.txt` lengkap (admin/client disallowed + AI bots + Sitemap) ✓ ·
+  slug postingan admin sudah anti-collision (`-2`, `-3`) ✓ · `cart_add` qty
+  internal +1 tak bisa dinipu ✓ · `is_valid_email` filter_var ✓.
+
+### 🧪 Tes Baru (+2, total 63)
+- 9 POST contact → ke-9 ditahan (grep flash) · 6 POST newsletter → ke-6 ditahan.
+- Kedua tes menghapus `storage/ratelimit.json` dulu → deterministik lintas run.
+- (Fix harness: handler membaca `post('message')`, tes awal mengirim `body=` —
+  gagal validasi sebelum throttle; ditemukan lewat bedah handler.)
+
+### 📁 File berubah (5)
+`includes/auth.php` · `includes/bootstrap.php` · `includes/helpers.php` ·
+`tests/e2e.sh` · `README.md` (+ WORKLOG.md ini)
+
+---
+
 ## v1.4.0 — 2026-12-18 · Guard Installer, security.txt RFC 8615, Timeout Sesi Admin
 
 **Status:** ✅ terverifikasi — lint 98 file OK, **61/61 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.

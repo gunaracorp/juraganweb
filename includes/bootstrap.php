@@ -15,7 +15,7 @@ if (PHP_VERSION_ID < 80200) {
 }
 
 // Versi aplikasi (SemVer) — WAJIB naik di setiap perubahan; catat di WORKLOG.md
-const JW_VERSION = '1.4.0';
+const JW_VERSION = '1.5.0';
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
@@ -219,6 +219,10 @@ function routes_post(string $path): void
                 flash(null, 'Nama, email, dan pesan wajib diisi.');
                 redirect('contact');
             }
+            if (!Auth::throttle('contact', 8)) {
+                flash(null, 'Terlalu banyak pesan dari sesi ini — coba lagi dalam 10 menit.');
+                redirect('contact');
+            }
             $saved = Content::saveMessage($name, $email, $subject, $body);
             if (!$saved) @mail(config('contact.email'), '[Website] ' . $subject, "Dari: {$name} <{$email}>\n\n{$body}");
             flash('Terima kasih, ' . $name . '! Pesan Anda sudah kami terima — tim kami membalas maks. 1×24 jam kerja.');
@@ -227,6 +231,10 @@ function routes_post(string $path): void
         case '/newsletter':
             $email = post('email');
             if (!is_valid_email($email)) { flash(null, 'Email tidak valid.'); redirect('blog'); }
+            if (!Auth::throttle('newsletter', 5)) {
+                flash(null, 'Terlalu banyak langganan dari sesi ini — coba lagi dalam 10 menit.');
+                redirect('blog');
+            }
             if (!Content::saveSubscriber($email)) {
                 flash(null, 'Email ' . $email . ' sudah terdaftar di newsletter kami — tidak perlu daftar lagi.');
                 redirect('blog');

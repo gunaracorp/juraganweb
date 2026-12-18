@@ -115,6 +115,31 @@ check "security.txt RFC 8615" "/.well-known/security.txt" "Contact:"
 check "install.php: guard sudah-terinstal" "/install.php" "sudah terinstal"
 check "install.php: force=1 buka form" "/install.php?force=1" "Jalankan Instalasi"
 
+# --- CONTACT-THROTTLE + NEWSLETTER-THROTTLE (rate limit form publik) ---
+rm -f storage/ratelimit.json
+curl -s -c /tmp/jar5.txt "$BASE/contact" > /dev/null
+TOK5=$(curl -s -b /tmp/jar5.txt -c /tmp/jar5.txt "$BASE/contact" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+for i in 1 2 3 4 5 6 7 8 9; do
+  curl -s -b /tmp/jar5.txt -c /tmp/jar5.txt -o /dev/null -X POST "$BASE/contact" \
+    --data-urlencode "name=Uji Throttle" --data-urlencode "email=throttle-$i@example.com" \
+    --data-urlencode "subject=Uji" --data-urlencode "message=Pesan uji throttling $i" \
+    --data-urlencode "_csrf=$TOK5"
+done
+grep -q "Terlalu banyak" <(curl -s -b /tmp/jar5.txt -c /tmp/jar5.txt "$BASE/contact") \
+  && { PASS=$((PASS+1)); echo "  ✓ Contact throttle aktif (9 pesan → ditahan)"; } \
+  || { FAIL=$((FAIL+1)); echo "  ✗ Contact throttle"; }
+
+rm -f storage/ratelimit.json
+curl -s -c /tmp/jar6.txt "$BASE/blog" > /dev/null
+TOK6=$(curl -s -b /tmp/jar6.txt -c /tmp/jar6.txt "$BASE/blog" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+for i in 1 2 3 4 5 6; do
+  curl -s -b /tmp/jar6.txt -c /tmp/jar6.txt -o /dev/null -X POST "$BASE/newsletter" \
+    --data-urlencode "email=nlthrottle-$i@example.com" --data-urlencode "_csrf=$TOK6"
+done
+grep -q "Terlalu banyak" <(curl -s -b /tmp/jar6.txt -c /tmp/jar6.txt "$BASE/blog") \
+  && { PASS=$((PASS+1)); echo "  ✓ Newsletter throttle aktif (6 langganan → ditahan)"; } \
+  || { FAIL=$((FAIL+1)); echo "  ✗ Newsletter throttle"; }
+
 # --- NEWSLETTER: anti-duplikat (subscribe 2x tetap aman) ---
 curl -s -c /tmp/jar4.txt "$BASE/blog" > /dev/null
 TOKEN4=$(curl -s -b /tmp/jar4.txt -c /tmp/jar4.txt "$BASE/blog" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')

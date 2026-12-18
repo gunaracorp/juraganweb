@@ -96,7 +96,7 @@ function post(string $key, string $default = ''): string
 
 function is_valid_email(string $email): bool
 {
-    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+    return strlen($email) <= 160 && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 }
 
 /** Mini-markdown aman untuk konten artikel (heading, bold, italic, list, link, paragraf). */

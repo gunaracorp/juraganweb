@@ -4,7 +4,7 @@
 
 <a href="https://juraganwebsite.web.id"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans:wght@700;800&size=26&duration=2800&pause=900&color=7C3AED&center=true&vCenter=true&random=false&width=760&height=70&lines=Bukan+HTML+statis.+Bukan+Node+server.+PHP+8.2+MURNI.;Website+%2B+Hosting+%2B+CMS+Terrangin+di+Satu+Repo;Push+GitHub+%E2%86%92+Langsung+Live+di+cPanel" alt="Typing SVG"/></a>
 
-[![Versi](https://img.shields.io/badge/Versi-1.4.0-7C3AED?style=for-the-badge)](WORKLOG.md)
+[![Versi](https://img.shields.io/badge/Versi-1.5.0-7C3AED?style=for-the-badge)](WORKLOG.md)
 [![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.2/)
 [![No Node.js](https://img.shields.io/badge/Node.js-Tidak%20Dibutuhkan-cb3837?style=for-the-badge&logo=nodedotjs&logoColor=white)](#-arsitektur)
 [![Hosting](https://img.shields.io/badge/Shared%20Hosting-cPanel-F5A623?style=for-the-badge&logo=cpanel&logoColor=white)](#-deploy)
@@ -227,18 +227,18 @@ php -l index.php
 PHP_BIN=/path/php82 php -S 127.0.0.1:8099 tests/router-local.php
 
 # Suite end-to-end (PHP_BIN opsional; default: php di PATH)
-PHP_BIN=/path/php82 bash tests/e2e.sh   # 61 pengujian
+PHP_BIN=/path/php82 bash tests/e2e.sh   # 63 pengujian
 ```
 
 <div align="center">
 
-**61/61 PASS di PHP 8.2 & 8.3** — 31 halaman · JSON-LD · sitemap 45 URL · RSS · CMS login→modul · portal client · cart→checkout→invoice · API
+**63/63 PASS di PHP 8.2 & 8.3** — 31 halaman · JSON-LD · sitemap 45 URL · RSS · CMS login→modul · portal client · cart→checkout→invoice · API
 
 </div>
 
 ## 📋 Catatan Perubahan (Changelog)
 
-Setiap perubahan — sekecil apa pun — dicatat rapi di **[WORKLOG.md](WORKLOG.md)** menggunakan [Semantic Versioning](https://semver.org/lang/id/): **MAJOR.MINOR.PATCH**. Versi berjalan: **v1.4.0** (konstanta `\JW\JW_VERSION` di `includes/bootstrap.php`, tampil di footer publik & CMS).
+Setiap perubahan — sekecil apa pun — dicatat rapi di **[WORKLOG.md](WORKLOG.md)** menggunakan [Semantic Versioning](https://semver.org/lang/id/): **MAJOR.MINOR.PATCH**. Versi berjalan: **v1.5.0** (konstanta `\JW\JW_VERSION` di `includes/bootstrap.php`, tampil di footer publik & CMS).
 
 ## 🗺️ Roadmap
 
