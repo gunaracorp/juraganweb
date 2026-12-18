@@ -246,6 +246,8 @@ final class Content
     public static function saveSubscriber(string $email): bool
     {
         if (DB::driver() === 'none') return false;
+        // anti-duplikat: email UNIQUE di schema — cek dulu agar flash jujur
+        if (DB::row('SELECT id FROM ' . DB::t('subscribers') . ' WHERE email = ?', [$email]) !== null) return false;
         return DB::insert('subscribers', [
             'id' => uid('sub_'), 'email' => $email, 'status' => 'active',
             'createdAt' => date('Y-m-d H:i:s'), 'updatedAt' => date('Y-m-d H:i:s'),

@@ -21,7 +21,8 @@ echo '  <language>id-id</language>' . "\n";
 echo '  <atom:link href="' . htmlspecialchars($base . '/rss.xml', ENT_XML1) . '" rel="self" type="application/rss+xml"/>' . "\n";
 foreach (Content::posts(20) as $p) {
     $link = $base . '/blog/' . $p['slug'];
-    $dt = is_numeric($p['createdAt']) ? date('r', (int) $p['createdAt']) : date('r');
+    $ts = is_numeric($p['createdAt']) ? (int) $p['createdAt'] : (strtotime((string) $p['createdAt']) ?: time());
+    $dt = date('r', $ts);
     echo "  <item>\n";
     echo '    <title>' . htmlspecialchars((string) $p['titleId'], ENT_XML1) . "</title>\n";
     echo '    <link>' . htmlspecialchars($link, ENT_XML1) . "</link>\n";

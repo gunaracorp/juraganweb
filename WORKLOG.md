@@ -14,6 +14,39 @@
 
 ---
 
+## v1.3.0 — 2026-12-18 · Bugfix Data & UX + Hardening + Cache Perf
+
+**Status:** ✅ terverifikasi — lint 97 file OK, **58/58 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.
+
+### 🐛 Bugfix (2)
+1. **RSS `pubDate` salah** (`rss.php`) — semua artikel memakai tanggal *sekarang* karena
+   `createdAt` ISO-string tidak diparsing (`is_numeric()` gagal → fallback `date('r')`).
+   Kini diparsing `strtotime()` dengan fallback aman `time()`.
+2. **Newsletter duplikat memberi umpan palsu** (`includes/content.php` +
+   `includes/bootstrap.php`) — email sudah UNIQUE di schema, tapi handler selalu
+   flash "Berhasil berlangganan!". Kini cek-dulu-then-insert: pelanggan lama mendapat
+   pesan netral "sudah terdaftar", bukan janji palsu.
+
+### 🛡️ Hardening (1)
+3. **Rate limiter login** (`includes/auth.php`) — pembacaan `ratelimit.json` kini
+   memakai `flock(LOCK_SH)`; sebelumnya read-modify-write tanpa lock bisa melewatkan
+   batas 5 percobaan saat login paralel.
+
+### ⚡ Performa (1)
+4. **Cache header aset statis** (`.htaccess` `mod_expires`) — woff2 1 tahun,
+   gambar 30 hari, CSS/JS 7 hari. Aman untuk LiteSpeed/cPanel (`IfModule`).
+
+### 🧪 Tes Baru (+1, total 58)
+- Subscribe newsletter 2× → tetap 302, tidak crash, flash jujur.
+- Tes badge versi kini **dinamis**: versi diekstrak dari `JW_VERSION` di bootstrap
+  (tak perlu diubah lagi saat bump versi berikutnya).
+
+### 📁 File berubah (6)
+`rss.php` · `includes/content.php` · `includes/bootstrap.php` · `includes/auth.php` ·
+`.htaccess` · `tests/e2e.sh` (+ README.md, WORKLOG.md ini)
+
+---
+
 ## v1.2.0 — 2026-12-17 · Hardening Keamanan + Sistem Versi & Worklog
 
 **Status:** ✅ terverifikasi — lint 97 file OK, **57/57 tes E2E PASS** di PHP 8.2.32 dan 8.3.32.

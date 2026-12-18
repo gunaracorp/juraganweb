@@ -110,12 +110,20 @@ CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %
 echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Checkout → invoice ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Checkout ($CODE)"; }
 checkjar /tmp/jar2.txt "Invoice muncul" "/client/invoices" "INV-"
 
+# --- NEWSLETTER: anti-duplikat (subscribe 2x tetap aman) ---
+curl -s -c /tmp/jar4.txt "$BASE/blog" > /dev/null
+TOKEN4=$(curl -s -b /tmp/jar4.txt -c /tmp/jar4.txt "$BASE/blog" | grep -oE 'name="_csrf" value="[^"]+"' | head -1 | sed -E 's/.*value="([^"]+)".*/\1/')
+curl -s -b /tmp/jar4.txt -c /tmp/jar4.txt -o /dev/null -X POST "$BASE/newsletter" --data-urlencode "email=dup-test@example.com" --data-urlencode "_csrf=$TOKEN4"
+CODE=$(curl -s -b /tmp/jar4.txt -c /tmp/jar4.txt -o /dev/null -w "%{http_code}" -X POST "$BASE/newsletter" --data-urlencode "email=dup-test@example.com" --data-urlencode "_csrf=$TOKEN4")
+[ "$CODE" = "302" ] && { PASS=$((PASS+1)); echo "  ✓ Newsletter duplikat aman ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Newsletter dup ($CODE)"; }
+
 # --- HARDENING: logout wajib token CSRF + badge versi ---
 CODE=$(curl -s -b /tmp/jar2.txt -c /tmp/jar2.txt -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE/logout")
 echo "$CODE" | grep -q "/client" && { PASS=$((PASS+1)); echo "  ✓ Logout tanpa token ditolak ($CODE)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Logout guard ($CODE)"; }
 checkjar /tmp/jar2.txt "Sesi client masih aktif" "/client" "Dashboard"
 CODE=$(curl -s --retry 3 --retry-connrefused --retry-delay 1 -o /tmp/last.html -w "%{http_code}" "$BASE/")
-[ "$CODE" = "200" ] && grep -q "v1.2.0" /tmp/last.html && { PASS=$((PASS+1)); echo "  ✓ Badge versi v1.2.0 di footer (200)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Badge versi ($CODE)"; }
+APPV=$(grep -oE "JW_VERSION = '[^']+'" "$REPO/includes/bootstrap.php" | grep -oE "'[^']+'" | tr -d "'")
+[ "$CODE" = "200" ] && grep -q "v$APPV" /tmp/last.html && { PASS=$((PASS+1)); echo "  ✓ Badge versi v$APPV di footer (200)"; } || { FAIL=$((FAIL+1)); echo "  ✗ Badge versi ($CODE)"; }
 
 echo "=== API PHP (hosting-api) ==="
 checkjar "" "API posts (JSON terkontrol)" "/api/posts" "\"ok\""

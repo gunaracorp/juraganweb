@@ -150,7 +150,14 @@ final class Auth
     {
         $f = self::rlFile();
         if (!is_file($f)) return true;
-        $data = json_decode((string) @file_get_contents($f), true) ?: [];
+        $data = [];
+        $h = @fopen($f, 'r');
+        if ($h) {
+            @flock($h, LOCK_SH); // baca konsisten saat proses lain menulis
+            $data = json_decode((string) stream_get_contents($h), true) ?: [];
+            @flock($h, LOCK_UN);
+            fclose($h);
+        }
         $now = time();
         $hits = array_values(array_filter($data[$scope] ?? [], fn ($t) => ($now - (int) $t) < 600));
         return count($hits) < 5;

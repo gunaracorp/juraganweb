@@ -15,7 +15,7 @@ if (PHP_VERSION_ID < 80200) {
 }
 
 // Versi aplikasi (SemVer) — WAJIB naik di setiap perubahan; catat di WORKLOG.md
-const JW_VERSION = '1.2.0';
+const JW_VERSION = '1.3.0';
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
@@ -227,7 +227,10 @@ function routes_post(string $path): void
         case '/newsletter':
             $email = post('email');
             if (!is_valid_email($email)) { flash(null, 'Email tidak valid.'); redirect('blog'); }
-            Content::saveSubscriber($email);
+            if (!Content::saveSubscriber($email)) {
+                flash(null, 'Email ' . $email . ' sudah terdaftar di newsletter kami — tidak perlu daftar lagi.');
+                redirect('blog');
+            }
             flash('Berhasil berlangganan! Artikel terbaru akan dikirim ke ' . $email . '.');
             redirect('blog');
 
