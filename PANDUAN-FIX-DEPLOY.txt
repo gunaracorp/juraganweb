@@ -1,0 +1,59 @@
+════════════════════════════════════════════════════════════════════
+ PANDUAN FIX — "The system cannot deploy" (cPanel Git Version Control)
+ JuraganWebsite v1.7.1 · paritas komprenusa
+════════════════════════════════════════════════════════════════════
+
+cPanel menolak deploy bila DUA syarat ini gagal:
+  1. .cpanel.yml valid di root repo      → SUDAH ✓ (sejak v1.7.0)
+  2. tree repo server BERSIH (tidak ada
+     perubahan tak terikat)              → sering gagal: deploy.sh LAMA
+     menulis deploy.log KE DALAM folder
+     repo server → file tak-terlacak →
+     tree dianggap kotor.
+
+ Repo GitHub sudah hanya berisi cabang main (tidak ada cabang lain),
+ .gitignore kini menutup deploy.log/.deploy.env/marker agar file
+ sisa deploy lama TIDAK lagi dihitung sebagai perubahan.
+
+LANGKAH DI cPANEL (urut, ±1 menit):
+──────────────────────────────────────────────────────────────────
+ A. Git Version Control → juraganweb → tab Manage →
+    klik "Update from Remote" (menarik v1.7.1 + .gitignore baru).
+
+ B. Jika "Update from Remote" tetap menolak (tree kotor parah),
+    buka cPanel → Terminal, jalankan persis:
+
+        cd ~/repositories/juraganweb
+        git fetch origin
+        git checkout -f main
+        git reset --hard origin/main
+        git clean -fd
+        git log --oneline -1     # harus 1.7.1 (lihat WORKLOG)
+
+    Artinya: paksa kembali ke main, buang file liar (deploy.log
+    versi lama dll.), tree kembali bersih.  Data produksi aman:
+    config.local.php & db/*.sqlite & storage/ TIDAK dilacak git,
+    jadi reset/clean TIDAK menyentuhnya.
+
+ C. Kembali ke Git Version Control → klik "Deploy HEAD Commit".
+    .cpanel.yml → .cpanel/deploy.sh → arsip rilis dibuat ke
+    ~/juraganweb-releases/<timestamp> → public_html diperbarui.
+
+ D. Tanda sukses (Git Version Control / Terminal):
+        cat ~/repositories/juraganweb/.cpanel.yml        # v3 paritas komprenusa
+        cat ~/public_html/.last-deploy.txt               # JURAGANWEB deploy ...
+        ls ~/juraganweb-releases/                        # arsip rollback muncul
+
+ E. (Opsional, TIER 2 tanpa klik) Cron Jobs tiap 15 menit:
+        /bin/bash /home/juraganw/repositories/juraganweb/.cpanel/autopull.sh
+
+ROLLBACK BILA HASIL TIDAK SESUAI:
+──────────────────────────────────────────────────────────────────
+        /bin/bash ~/repositories/juraganweb/.cpanel/rollback.sh --ya
+
+CATATAN CABANG:
+──────────────────────────────────────────────────────────────────
+ GitHub saat ini HANYA punya refs/heads/main — tidak ada cabang lain
+ yang bisa dihapus di sisi remote. Bila UI cPanel menampilkan cabang
+ lain/detached HEAD, itu kondisi repo server lama; langkah B di atas
+ mengembalikannya ke main secara paksa.

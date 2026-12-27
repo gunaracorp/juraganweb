@@ -14,6 +14,35 @@
 
 ---
 
+## v1.7.1 — 2026-12-27 · Fix "The system cannot deploy" (cPanel)
+
+**Status:** ✅ sisi repo bersih total — hanya `main` di remote, tree lokal clean, `.cpanel.yml` valid identik referensi komprenusa.
+
+### 🐛 Akar masalah & penanganan
+- cPanel menolak deploy saat tree repo SERVER kotor. `deploy.sh` LAMA
+  (pra-v1.7.0) menulis `deploy.log` KE DALAM folder repo server → file
+  tak-terlacak → "perubahan yang tidak terikat pada cabang yang di-check-out".
+- **`.gitignore` diperkuat**: `.deploy.env`, `nohup.out`, `.last-deploy.txt`,
+  `.last-rollback.txt`, `deploy.log` (plus `*.log` global sudah ada) → setelah
+  server menarik commit ini, sisa file deploy lama otomatis tak dihitung lagi.
+- **`PANDUAN-FIX-DEPLOY.txt`** (root, pola repo komprenusa) — langkah perbaikan
+  server: Update from Remote; bila tetap menolak → `git checkout -f main &&
+  git reset --hard origin/main && git clean -fd` (aman: config.local.php,
+  db/*.sqlite, storage/ tak dilacak git → tak tersentuh), lalu Deploy HEAD Commit.
+
+### 🔍 Verifikasi sisi remote (god mode)
+- `git ls-remote --heads` → **hanya refs/heads/main** (tidak ada cabang lain
+  untuk dihapus; bila UI cPanel menampilkan cabang lain = kondisi server lama,
+  langkah B panduan mengembalikannya).
+- `.cpanel.yml` live: format v3 identik referensi yang berhasil (deployment →
+  satu task `/bin/bash .cpanel/deploy.sh`, tanpa wildcard).
+
+### 📁 File berubah (4)
+`.gitignore` · `PANDUAN-FIX-DEPLOY.txt` (baru) · `includes/bootstrap.php` ·
+`README.md` (+ WORKLOG.md ini)
+
+---
+
 ## v1.7.0 — 2026-12-27 · Autodeploy Paritas Komprenusa (arsip rilis + rollback 1-klik + autopull)
 
 **Status:** ✅ diuji lokal penuh — sintaks 4 file OK, E2E **65/65 PASS** (PHP 8.2.32), siklus deploy/rollback/retensi tervalidasi simulasi.

@@ -24,3 +24,10 @@ Thumbs.db
 
 # cPanel deploy log
 deploy.log
+
+# Skema deploy lama & artefak cPanel server (jaga tree server tetap bersih)
+.deploy.env
+nohup.out
+.last-deploy.txt
+.last-rollback.txt
+deploy.log

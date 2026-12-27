@@ -15,7 +15,7 @@ if (PHP_VERSION_ID < 80200) {
 }
 
 // Versi aplikasi (SemVer) — WAJIB naik di setiap perubahan; catat di WORKLOG.md
-const JW_VERSION = '1.7.0';
+const JW_VERSION = '1.7.1';
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
