@@ -14,6 +14,42 @@
 
 ---
 
+## v1.7.0 — 2026-12-27 · Autodeploy Paritas Komprenusa (arsip rilis + rollback 1-klik + autopull)
+
+**Status:** ✅ diuji lokal penuh — sintaks 4 file OK, E2E **65/65 PASS** (PHP 8.2.32), siklus deploy/rollback/retensi tervalidasi simulasi.
+
+### 🚀 Infrastruktur Deploy (mengikuti mekanisme komprenusa yang TERBUKTI berhasil)
+1. **`.cpanel.yml` tunggal** — satu task `/bin/bash .cpanel/deploy.sh`, tanpa
+   wildcard (peringatan resmi cPanel), tanpa hardcode path.
+2. **`.cpanel/deploy.sh` (v3)** — path repo derived dari lokasi skrip; arsip
+   rilis aktif SEBELUM deploy → `$HOME/juraganweb-releases/<ts>/` (retensi 5);
+   rsync + fallback cp eksplisit; `--branch` / `--dest` / `--staging`
+   (noindex otomatis + config dari `~/config-staging.local.php`); menjamin
+   `storage/uploads/.htaccess` pelindung. Runtime TIDAK tersentuh:
+   `config.local.php`, `db/*.sqlite*`, `storage/uploads/`, `storage/ratelimit.json`.
+3. **`.cpanel/rollback.sh`** — rollback 1-klik (`--ya` / `<id>` / interaktif),
+   snapshot pre-rollback (bisa maju lagi), runtime tak tersentuh.
+4. **`.cpanel/autopull.sh`** — TIER 2 cron 15 menit: fetch → bila behind →
+   hard reset → deploy; skip bila sinkron.
+5. **`deploy.sh` root lama DIHAPUS** (hardcode `/home/juraganw/...`,
+   `set -u`, tanpa arsip/rollback — penyebab skema lama rapuh).
+
+### 🧪 Validasi Lokal God-Mode (HOME simulasi)
+- Deploy 1 (DEST kosong): copy rsync ✓ · config.local.php/db/tests TIDAK ikut ✓
+  · pelindung uploads dibuat ✓ · marker `.last-deploy.txt` ✓
+- Deploy 2: arsip `juraganweb-releases/<ts>` + `.release-info.txt` ✓
+- Runtime seed (DB/config/upload) SELAMAT setelah deploy ✓
+- STALE-MARKER → `rollback --ya` → file pulih (0 marker) ✓ runtime utuh ✓
+- Retensi: 6 deploy → **tepat 5 arsip** tersisa ✓
+- autopull: "sudah sinkron origin/main — skip" ✓ · E2E 65/65 ✓
+
+### 📁 File berubah (7 + 3 baru)
+`.cpanel.yml` · `.cpanel/deploy.sh` (baru) · `.cpanel/rollback.sh` (baru) ·
+`.cpanel/autopull.sh` (baru) · `deploy.sh` (DIHAPUS) · `CPANEL-AUTODEPLOY.md` ·
+`includes/bootstrap.php` · `README.md` (+ WORKLOG.md ini)
+
+---
+
 ## v1.6.0 — 2026-12-18 · Fix Kebocoran Draft + Anti-Collision Slug Knowledge
 
 **Status:** ✅ terverifikasi — lint 98 file OK, **65/65 tes E2E PASS** di PHP 8.2.32 dan PHP 8.3.32.

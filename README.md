@@ -238,7 +238,7 @@ PHP_BIN=/path/php82 bash tests/e2e.sh   # 65 pengujian
 
 ## 📋 Catatan Perubahan (Changelog)
 
-Setiap perubahan — sekecil apa pun — dicatat rapi di **[WORKLOG.md](WORKLOG.md)** menggunakan [Semantic Versioning](https://semver.org/lang/id/): **MAJOR.MINOR.PATCH**. Versi berjalan: **v1.6.0** (konstanta `\JW\JW_VERSION` di `includes/bootstrap.php`, tampil di footer publik & CMS).
+Setiap perubahan — sekecil apa pun — dicatat rapi di **[WORKLOG.md](WORKLOG.md)** menggunakan [Semantic Versioning](https://semver.org/lang/id/): **MAJOR.MINOR.PATCH**. Versi berjalan: **v1.7.0** (konstanta `\JW\JW_VERSION` di `includes/bootstrap.php`, tampil di footer publik & CMS).
 
 ## 🗺️ Roadmap
 
